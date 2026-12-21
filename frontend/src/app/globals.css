@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbf5f2;
+  --foreground: #2a1520;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Brand palette (logo theke) */
+  --color-brand-50: #fbf3f5;
+  --color-brand-100: #f5e6e8;
+  --color-brand-200: #ebc9d1;
+  --color-brand-500: #a3355f;
+  --color-brand-600: #8a2846;
+  --color-brand-700: #6e1a3c;
+  --color-brand-900: #3f0e23;
+  --color-gold-300: #e3c58f;
+  --color-gold-500: #b8893f;
+  --color-gold-600: #9a6f2c;
+  --color-cream: #f7ece6;
+
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-cormorant);
+}
+
+/* Soft luminous ambient mesh backdrop so lucid glass refracts beautifully */
+body {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(at 8% 12%, rgba(235, 201, 209, 0.55) 0px, transparent 48%),
+    radial-gradient(at 92% 8%, rgba(227, 197, 143, 0.42) 0px, transparent 45%),
+    radial-gradient(at 82% 65%, rgba(245, 230, 232, 0.65) 0px, transparent 50%),
+    radial-gradient(at 15% 88%, rgba(227, 197, 143, 0.3) 0px, transparent 45%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ================= LUCID GLASS / GLASSMORPHISM UTILITIES ================= */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 8px 32px rgba(110, 26, 60, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 10px 30px -8px rgba(110, 26, 60, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 18px 38px -10px rgba(110, 26, 60, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-nav {
+  background: rgba(255, 250, 248, 0.84);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 12px 36px -6px rgba(63, 14, 35, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-dark {
+  background: linear-gradient(135deg, rgba(110, 26, 60, 0.88), rgba(63, 14, 35, 0.92));
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(227, 197, 143, 0.25);
+  box-shadow:
+    0 16px 40px -10px rgba(63, 14, 35, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Hide scrollbars on horizontal mobile app rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area for notched mobile devices */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}

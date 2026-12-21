@@ -1,0 +1,85 @@
+import { Suspense } from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getProductBySlug, getProducts } from "@/services/product.service";
+import type { Product } from "@/types";
+import ProductDetailClient from "@/components/shop/ProductDetailClient";
+import ProductCard from "@/components/shared/ProductCard";
+import SectionHeading from "@/components/shared/SectionHeading";
+
+async function ProductContent({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+
+  let product;
+  try {
+    product = (await getProductBySlug(slug)).data;
+  } catch {
+    notFound();
+  }
+
+  let related: Product[] = [];
+  try {
+    const res = await getProducts({ category: product.category?.slug, limit: 5 });
+    related = res.data.filter((p) => p._id !== product._id).slice(0, 4);
+  } catch {
+    related = [];
+  }
+
+  return (
+    <div className="mx-auto max-w-7xl space-y-16 px-4 py-10 sm:px-6">
+      <nav className="flex items-center gap-2 text-xs text-foreground/60">
+        <Link href="/" className="hover:text-brand-600">Home</Link>
+        <span>/</span>
+        <Link href="/products" className="hover:text-brand-600">Products</Link>
+        {product.category && (
+          <>
+            <span>/</span>
+            <Link href={`/products?category=${product.category.slug}`} className="hover:text-brand-600">
+              {product.category.name}
+            </Link>
+          </>
+        )}
+        <span>/</span>
+        <span className="truncate text-brand-700">{product.name}</span>
+      </nav>
+
+      <ProductDetailClient product={product} />
+
+      {related.length > 0 && (
+        <section>
+          <SectionHeading
+            eyebrow="You may also like"
+            title="Related Products"
+            href={product.category ? `/products?category=${product.category.slug}` : "/products"}
+          />
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+            {related.map((p) => (
+              <ProductCard key={p._id} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
+
+export default function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+          <div className="grid gap-10 lg:grid-cols-2">
+            <div className="aspect-[3/4] animate-pulse rounded-2xl bg-brand-100" />
+            <div className="space-y-4">
+              <div className="h-8 w-2/3 animate-pulse rounded bg-brand-100" />
+              <div className="h-10 w-1/3 animate-pulse rounded bg-brand-100" />
+              <div className="h-24 animate-pulse rounded bg-brand-100" />
+            </div>
+          </div>
+        </div>
+      }
+    >
+      <ProductContent params={params} />
+    </Suspense>
+  );
+}
