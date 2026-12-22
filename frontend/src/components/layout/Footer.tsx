@@ -44,7 +44,7 @@ export default function Footer() {
             </span>
           </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-200/90">
-            Stay Stylish, Stay Confident. Deshi tradition ar modern style er mishele toiri amader collection.
+            Stay Stylish, Stay Confident. Our collection blends timeless Bangladeshi heritage with modern elegance.
           </p>
         </div>
 

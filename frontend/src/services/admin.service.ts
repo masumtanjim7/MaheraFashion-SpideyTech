@@ -2,6 +2,7 @@ import { api } from "@/lib/api";
 import type {
   ApiResponse,
   Category,
+  CourierInfo,
   DashboardStats,
   Image,
   Order,
@@ -10,12 +11,14 @@ import type {
   PaymentStatus,
   Product,
   SiteSettings,
+  SizeChart,
   UploadedImage,
   User,
 } from "@/types";
 
 // ---------- Dashboard ----------
-export const getDashboardStats = () => api<ApiResponse<DashboardStats>>("/admin/stats");
+export const getDashboardStats = (days: 7 | 30 = 7) =>
+  api<ApiResponse<DashboardStats>>(`/admin/stats?days=${days}`);
 
 // ---------- Upload (with Optimizer -> Cloudinary) ----------
 export type ImagePreset = "product" | "category" | "banner" | "avatar";
@@ -70,6 +73,7 @@ export interface ProductPayload {
   discountPrice?: number | null;
   images: Image[];
   sizes: string[];
+  sizeChart?: SizeChart;
   colors: string[];
   fabric?: string;
   stock: number;
@@ -97,9 +101,11 @@ export const getAdminOrders = (params: { status?: string; search?: string } = {}
   return api<ApiResponse<Order[]>>(`/orders${q ? `?${q}` : ""}`);
 };
 
+export const getAdminOrderById = (id: string) => api<ApiResponse<Order>>(`/orders/${id}`);
+
 export const updateOrder = (
   id: string,
-  payload: { orderStatus?: OrderStatus; paymentStatus?: PaymentStatus; note?: string }
+  payload: { orderStatus?: OrderStatus; paymentStatus?: PaymentStatus; note?: string; courier?: CourierInfo }
 ) => api<ApiResponse<Order>>(`/orders/${id}`, { method: "PATCH", body: payload });
 
 export const deleteOrder = (id: string) =>

@@ -1,11 +1,49 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProductBySlug, getProducts } from "@/services/product.service";
 import type { Product } from "@/types";
+import { formatPrice } from "@/lib/format";
 import ProductDetailClient from "@/components/shop/ProductDetailClient";
 import ProductCard from "@/components/shared/ProductCard";
 import SectionHeading from "@/components/shared/SectionHeading";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  try {
+    const product = (await getProductBySlug(slug)).data;
+    const activePrice = formatPrice(product.discountPrice ?? product.price);
+    const title = `${product.name} — ${activePrice}`;
+    const description = product.description?.slice(0, 155) || `${product.name} available at Mahera Fashion for ${activePrice}.`;
+    const image = product.images[0]?.url || "/brandlogo.jpg";
+
+    return {
+      title,
+      description,
+      openGraph: {
+        type: "website",
+        title: `${title} | Mahera Fashion`,
+        description,
+        images: [{ url: image, width: 1200, height: 1600, alt: product.name }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${title} | Mahera Fashion`,
+        description,
+        images: [image],
+      },
+    };
+  } catch {
+    return {
+      title: "Product Details",
+    };
+  }
+}
 
 async function ProductContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

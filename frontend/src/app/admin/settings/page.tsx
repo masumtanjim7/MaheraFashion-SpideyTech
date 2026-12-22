@@ -4,25 +4,46 @@ import { useEffect, useState } from "react";
 import type { SiteSettings } from "@/types";
 import { getSiteSettings, updateSiteSettings } from "@/services/admin.service";
 import ImageUploader from "@/components/admin/ImageUploader";
+import {
+  BookIcon,
+  CreditCardIcon,
+  ImageIcon,
+  MegaphoneIcon,
+  PhoneIcon,
+  SparklesIcon,
+  TruckIcon,
+} from "@/components/ui/Icons";
+import type { ComponentType, SVGProps } from "react";
 
-type Tab = "brand" | "hero" | "promo" | "shipping" | "payment" | "contact";
+type Tab = "brand" | "hero" | "promo" | "shipping" | "payment" | "about" | "contact";
 
-const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: "brand", label: "Brand & Top Bar", icon: "✨" },
-  { id: "hero", label: "Hero Banner", icon: "🖼️" },
-  { id: "promo", label: "Promo Banner", icon: "🎉" },
-  { id: "shipping", label: "Delivery & Fees", icon: "🚚" },
-  { id: "payment", label: "bKash / Nagad", icon: "💳" },
-  { id: "contact", label: "Contact & Social", icon: "📞" },
+const TABS: { id: Tab; label: string; Icon: ComponentType<SVGProps<SVGSVGElement>> }[] = [
+  { id: "brand", label: "Brand & Top Bar", Icon: SparklesIcon },
+  { id: "hero", label: "Hero Banner", Icon: ImageIcon },
+  { id: "promo", label: "Promo Banner", Icon: MegaphoneIcon },
+  { id: "shipping", label: "Delivery & Fees", Icon: TruckIcon },
+  { id: "payment", label: "bKash / Nagad", Icon: CreditCardIcon },
+  { id: "about", label: "About Us", Icon: BookIcon },
+  { id: "contact", label: "Contact & Social", Icon: PhoneIcon },
 ];
+
+const DEFAULT_ABOUT = {
+  eyebrow: "Our Story",
+  title: "Crafted with Love, Styled for You",
+  story:
+    "Welcome to Mahera Fashion — your trusted online destination for elegant Bangladeshi and modest women's wear.",
+  mission:
+    "To bring high-quality traditional and modern fashion directly to your home with a smooth, trustworthy shopping experience.",
+  image: null,
+};
 
 const DEFAULT_PAYMENT = {
   bkashNumber: "01700-000001",
   bkashType: "Personal",
-  bkashNote: "Send Money kore apnar Transaction ID ba Screenshot niche din.",
+  bkashNote: "Send Money to this number and enter your Transaction ID or upload a screenshot below.",
   nagadNumber: "01800-000002",
   nagadType: "Personal",
-  nagadNote: "Send Money kore apnar Transaction ID ba Screenshot niche din.",
+  nagadNote: "Send Money to this number and enter your Transaction ID or upload a screenshot below.",
 };
 
 export default function AdminSettingsPage() {
@@ -39,7 +60,13 @@ export default function AdminSettingsPage() {
 
   useEffect(() => {
     getSiteSettings()
-      .then((res) => setSettings({ ...res.data, payment: { ...DEFAULT_PAYMENT, ...res.data.payment } }))
+      .then((res) =>
+        setSettings({
+          ...res.data,
+          payment: { ...DEFAULT_PAYMENT, ...res.data.payment },
+          about: { ...DEFAULT_ABOUT, ...res.data.about },
+        })
+      )
       .catch((e) => showToast("err", e.message || "Failed to load settings"))
       .finally(() => setLoading(false));
   }, []);
@@ -75,21 +102,21 @@ export default function AdminSettingsPage() {
         </div>
       )}
 
-      {/* Sub-section Tabs */}
-      <div className="flex flex-wrap gap-2 rounded-2xl border border-brand-100 bg-white p-3">
-        {TABS.map((t) => (
+      {/* Sub-section Tabs — horizontal app rail on mobile */}
+      <div className="glass-surface flex gap-2 overflow-x-auto rounded-2xl p-2.5 no-scrollbar sm:flex-wrap sm:p-3">
+        {TABS.map(({ id, label, Icon }) => (
           <button
-            key={t.id}
+            key={id}
             type="button"
-            onClick={() => setTab(t.id)}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
-              tab === t.id
+            onClick={() => setTab(id)}
+            className={`flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
+              tab === id
                 ? "bg-brand-700 text-white shadow-xs"
-                : "bg-brand-50 text-brand-700 hover:bg-brand-100"
+                : "bg-white/70 text-brand-700 hover:bg-white"
             }`}
           >
-            <span>{t.icon}</span>
-            {t.label}
+            <Icon width={15} height={15} />
+            {label}
           </button>
         ))}
       </div>
@@ -339,7 +366,7 @@ export default function AdminSettingsPage() {
             <div>
               <h2 className="font-serif text-2xl font-semibold text-brand-700">bKash &amp; Nagad Payment Numbers</h2>
               <p className="mt-1 text-xs text-foreground/60">
-                Checkout e customer bKash ba Nagad select korle ei number gula dekhabe.
+                These account numbers and instructions are shown to customers who choose bKash or Nagad at checkout.
               </p>
             </div>
 
@@ -442,6 +469,104 @@ export default function AdminSettingsPage() {
                     className="w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2 text-sm outline-none focus:border-orange-600"
                   />
                 </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {tab === "about" && (
+          <div className="space-y-4">
+            <h2 className="font-serif text-2xl font-semibold text-brand-700">About Us Page Content</h2>
+            <p className="text-xs text-foreground/60">
+              Change the About Us photo, brand story, mission, and social page links shown on /about.
+            </p>
+
+            <ImageUploader
+              label="About Us Featured Photo"
+              value={settings.about?.image ? [settings.about.image] : []}
+              onChange={(imgs) =>
+                setSettings({
+                  ...settings,
+                  about: { ...(settings.about ?? DEFAULT_ABOUT), image: imgs[0] ?? null },
+                })
+              }
+              folder="about"
+              preset="banner"
+              hint="Auto-optimized to WebP & uploaded to Cloudinary (used on About Us page)"
+            />
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-foreground/70">Eyebrow Label</label>
+                <input
+                  value={settings.about?.eyebrow ?? ""}
+                  onChange={(e) =>
+                    setSettings({
+                      ...settings,
+                      about: { ...(settings.about ?? DEFAULT_ABOUT), eyebrow: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-foreground/70">Headline</label>
+                <input
+                  value={settings.about?.title ?? ""}
+                  onChange={(e) =>
+                    setSettings({
+                      ...settings,
+                      about: { ...(settings.about ?? DEFAULT_ABOUT), title: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="mb-1 block text-xs font-semibold text-foreground/70">Brand Story</label>
+                <textarea
+                  rows={5}
+                  value={settings.about?.story ?? ""}
+                  onChange={(e) =>
+                    setSettings({
+                      ...settings,
+                      about: { ...(settings.about ?? DEFAULT_ABOUT), story: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="mb-1 block text-xs font-semibold text-foreground/70">Our Mission</label>
+                <textarea
+                  rows={2}
+                  value={settings.about?.mission ?? ""}
+                  onChange={(e) =>
+                    setSettings({
+                      ...settings,
+                      about: { ...(settings.about ?? DEFAULT_ABOUT), mission: e.target.value },
+                    })
+                  }
+                  className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-foreground/70">Facebook Page URL (shown &amp; embedded on /about)</label>
+                <input
+                  value={settings.contact.facebook}
+                  onChange={(e) => setSettings({ ...settings, contact: { ...settings.contact, facebook: e.target.value } })}
+                  placeholder="https://www.facebook.com/yourpage"
+                  className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-foreground/70">Instagram Account URL</label>
+                <input
+                  value={settings.contact.instagram}
+                  onChange={(e) => setSettings({ ...settings, contact: { ...settings.contact, instagram: e.target.value } })}
+                  placeholder="https://www.instagram.com/yourhandle"
+                  className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
+                />
               </div>
             </div>
           </div>

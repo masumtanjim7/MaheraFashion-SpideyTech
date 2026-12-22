@@ -7,6 +7,7 @@ import userRoutes from "./user.routes.js";
 import settingsRoutes from "./settings.routes.js";
 import uploadRoutes from "./upload.routes.js";
 import adminRoutes from "./admin.routes.js";
+import contactRoutes from "./contact.routes.js";
 
 const router = Router();
 
@@ -20,5 +21,6 @@ router.use("/users", userRoutes);
 router.use("/settings", settingsRoutes);
 router.use("/upload", uploadRoutes);
 router.use("/admin", adminRoutes);
+router.use("/contact", contactRoutes);
 
 export default router;

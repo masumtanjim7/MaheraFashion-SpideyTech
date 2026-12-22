@@ -7,9 +7,11 @@ import { useCart } from "@/store/cart";
 import { useAuth } from "@/store/auth";
 import { api } from "@/lib/api";
 import { formatPrice } from "@/lib/format";
+import { trackInitiateCheckout, trackPurchase } from "@/lib/metaPixel";
 import { preOptimizeFile } from "@/lib/imageClient";
 import { getSiteSettings } from "@/services/admin.service";
 import type { ApiResponse, Image as ImgType, Order, UploadedImage } from "@/types";
+import { CameraIcon, CheckCircleIcon, ClockIcon, LinkIcon, SparklesIcon } from "@/components/ui/Icons";
 
 interface PlaceOrderResponse extends ApiResponse<Order> {
   accountStatus?: "created" | "linked_existing" | "existing_logged_in" | "guest";
@@ -19,10 +21,10 @@ interface PlaceOrderResponse extends ApiResponse<Order> {
 const DEFAULT_PAYMENT = {
   bkashNumber: "01700-000001",
   bkashType: "Personal",
-  bkashNote: "Send Money kore apnar Transaction ID ba Screenshot niche din.",
+  bkashNote: "Send Money to this number and enter your Transaction ID or upload a screenshot below.",
   nagadNumber: "01800-000002",
   nagadType: "Personal",
-  nagadNote: "Send Money kore apnar Transaction ID ba Screenshot niche din.",
+  nagadNote: "Send Money to this number and enter your Transaction ID or upload a screenshot below.",
 };
 
 export default function CheckoutPage() {
@@ -60,6 +62,17 @@ export default function CheckoutPage() {
     accountStatus?: PlaceOrderResponse["accountStatus"];
     email?: string | null;
   } | null>(null);
+  const checkoutTrackedRef = useRef(false);
+
+  useEffect(() => {
+    if (checkoutTrackedRef.current || !items.length) return;
+    checkoutTrackedRef.current = true;
+    trackInitiateCheckout({
+      ids: items.map((i) => i.productId),
+      value: subtotal,
+      numItems: items.reduce((sum, i) => sum + i.quantity, 0),
+    });
+  }, [items, subtotal]);
 
   useEffect(() => {
     getSiteSettings()
@@ -154,6 +167,14 @@ export default function CheckoutPage() {
         },
       });
       setPlaced({ order: res.data, accountStatus: res.accountStatus, email: res.email });
+      trackPurchase({
+        orderId: res.data.orderNumber,
+        ids: items.map((i) => i.productId),
+        value: res.data.total,
+        numItems: items.reduce((sum, i) => sum + i.quantity, 0),
+        email: emailVal.trim(),
+        phone: phoneVal.trim(),
+      });
       clearCart();
       if (res.accountStatus === "created") {
         refreshUser();
@@ -170,12 +191,14 @@ export default function CheckoutPage() {
     return (
       <div className="mx-auto max-w-xl px-4 py-14 text-center sm:px-6">
         <div className="glass-surface space-y-5 rounded-3xl p-7 sm:p-9">
-          <p className="text-4xl">✅</p>
+          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-emerald-100 text-emerald-700">
+            <CheckCircleIcon width={28} height={28} />
+          </div>
           <div>
-            <h1 className="font-serif text-3xl font-semibold text-brand-700">Order Confirmed!</h1>
+            <h1 className="font-serif text-3xl font-semibold text-brand-700">Order Confirmed</h1>
             <p className="mt-1.5 text-sm text-foreground/70">
-              Dhonnobad, <b>{order.shippingAddress.fullName}</b>! Confirmation mail{" "}
-              {email ? <b>{email}</b> : "apnar email"} e pathano hoyeche.
+              Thank you, <b>{order.shippingAddress.fullName}</b>. A confirmation email has been sent to{" "}
+              {email ? <b>{email}</b> : "your email address"}.
             </p>
           </div>
 
@@ -186,33 +209,40 @@ export default function CheckoutPage() {
               Total: <b>{formatPrice(order.total)}</b> ({order.paymentMethod.toUpperCase()})
             </p>
             {(order.paymentMethod === "bkash" || order.paymentMethod === "nagad") && (
-              <p className="mt-1.5 text-[11px] font-medium text-amber-800">
-                ⏳ Apnar {order.paymentMethod.toUpperCase()} payment proof admin check kore approve korben.
+              <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-amber-800">
+                <ClockIcon width={13} height={13} />
+                Our team will verify and approve your {order.paymentMethod.toUpperCase()} payment shortly.
               </p>
             )}
           </div>
 
           {accountStatus === "created" && (
             <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-left text-xs text-emerald-900">
-              <p className="font-semibold">✨ Apnar Account Auto Create &amp; Login Hoye Geche!</p>
+              <p className="flex items-center gap-1.5 font-semibold">
+                <SparklesIcon width={14} height={14} />
+                Your Account Has Been Created &amp; Signed In
+              </p>
               <p className="mt-1 leading-relaxed">
-                Login details apnar email (<b>{email}</b>) e pathiye deya hoyeche. Ekhon direct{" "}
+                Your login details have been emailed to <b>{email}</b>. You can now visit{" "}
                 <Link href="/account" className="font-bold underline">
                   My Account
                 </Link>{" "}
-                theke sob order dekhte parben.
+                anytime to view and track your orders.
               </p>
             </div>
           )}
 
           {accountStatus === "linked_existing" && (
             <div className="rounded-2xl border border-brand-200 bg-brand-50/70 p-4 text-left text-xs text-brand-800">
-              <p className="font-semibold">🔗 Order linked to your existing account ({email})</p>
+              <p className="flex items-center gap-1.5 font-semibold">
+                <LinkIcon width={14} height={14} />
+                Order linked to your existing account ({email})
+              </p>
               <p className="mt-1">
                 <Link href="/login?next=/account" className="font-bold underline">
                   Sign in
                 </Link>{" "}
-                kore apnar order history dekhte parben.
+                to view your full order history.
               </p>
             </div>
           )}
@@ -298,7 +328,7 @@ export default function CheckoutPage() {
 
             <div className={!user ? "" : "sm:col-span-2"}>
               <label className="mb-1 block text-xs font-semibold text-foreground/70">
-                Email Address * {!user && <span className="font-normal text-gold-600">(Auto account create hobe)</span>}
+                Email Address * {!user && <span className="font-normal text-gold-600">(Creates account automatically)</span>}
               </label>
               <input
                 type="email"
@@ -321,7 +351,7 @@ export default function CheckoutPage() {
                   minLength={6}
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  placeholder="Khali rakhle email e pathabo"
+                  placeholder="Leave blank to receive by email"
                   className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 focus:bg-white"
                 />
               </div>
@@ -448,7 +478,8 @@ export default function CheckoutPage() {
                 {/* Screenshot upload */}
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-foreground/75">
-                    Payment Screenshot <span className="font-normal text-foreground/55">(TrxID athoba Screenshot jekono ekta din)</span>
+                    Payment Screenshot{" "}
+                    <span className="font-normal text-foreground/55">(Provide either TrxID or a screenshot)</span>
                   </label>
                   <input
                     ref={fileRef}
@@ -464,7 +495,10 @@ export default function CheckoutPage() {
                         <Image src={screenshot.url} alt="Payment proof" fill sizes="64px" className="object-cover" />
                       </div>
                       <div className="flex-1 text-xs">
-                        <p className="font-semibold text-emerald-700">✓ Screenshot uploaded</p>
+                        <p className="flex items-center gap-1 font-semibold text-emerald-700">
+                          <CheckCircleIcon width={14} height={14} />
+                          Screenshot uploaded
+                        </p>
                         <button
                           type="button"
                           onClick={() => setScreenshot(null)}
@@ -481,7 +515,8 @@ export default function CheckoutPage() {
                       onClick={() => fileRef.current?.click()}
                       className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-brand-200 bg-white/80 py-3 text-xs font-semibold text-brand-700 hover:bg-white disabled:opacity-50"
                     >
-                      {uploadingProof ? "Uploading screenshot..." : "📷 Upload Payment Screenshot"}
+                      <CameraIcon width={16} height={16} />
+                      {uploadingProof ? "Uploading screenshot..." : "Upload Payment Screenshot"}
                     </button>
                   )}
                 </div>
@@ -500,8 +535,9 @@ export default function CheckoutPage() {
           </div>
 
           {!user && (
-            <p className="rounded-xl bg-brand-50/80 px-3.5 py-2.5 text-xs text-brand-700">
-              ✨ Order place korlei apnar email diye automatic account create hoye jabe &amp; order receipt email e paben.
+            <p className="flex items-center gap-2 rounded-xl bg-brand-50/80 px-3.5 py-2.5 text-xs text-brand-700">
+              <SparklesIcon width={15} height={15} className="shrink-0" />
+              Placing your order automatically creates your customer account and emails your receipt.
             </p>
           )}
         </div>

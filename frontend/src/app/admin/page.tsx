@@ -6,6 +6,8 @@ import Image from "next/image";
 import { getDashboardStats } from "@/services/admin.service";
 import type { DashboardStats } from "@/types";
 import { formatPrice } from "@/lib/format";
+import { HangerIcon, PackageIcon, SettingsIcon, TagIcon, UsersIcon } from "@/components/ui/Icons";
+import SalesChart from "@/components/admin/SalesChart";
 
 const STATUS_BADGE: Record<string, string> = {
   pending: "bg-amber-100 text-amber-800",
@@ -17,23 +19,37 @@ const STATUS_BADGE: Record<string, string> = {
 };
 
 export default function AdminDashboardPage() {
+  const [days, setDays] = useState<7 | 30>(7);
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    getDashboardStats()
-      .then((res) => setStats(res.data))
-      .catch((e) => setError(e.message || "Failed to load dashboard stats"))
-      .finally(() => setLoading(false));
-  }, []);
+    let active = true;
+    getDashboardStats(days)
+      .then((res) => {
+        if (active) setStats(res.data);
+      })
+      .catch((e) => {
+        if (active) setError(e.message || "Failed to load dashboard stats");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [days]);
 
-  if (loading) {
+  if (loading && !stats) {
     return (
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="h-28 animate-pulse rounded-2xl bg-white" />
-        ))}
+      <div className="space-y-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="h-28 animate-pulse rounded-2xl bg-white" />
+          ))}
+        </div>
+        <div className="h-72 animate-pulse rounded-2xl bg-white" />
       </div>
     );
   }
@@ -46,28 +62,28 @@ export default function AdminDashboardPage() {
     );
   }
 
-  const { counts, recentOrders, lowStockProducts } = stats;
+  const { counts, analytics, recentOrders, lowStockProducts, topSellingProducts } = stats;
 
   const cards = [
-    { label: "Total Revenue", value: formatPrice(counts.totalRevenue), sub: `${counts.totalOrders} orders`, href: "/admin/orders" },
+    { label: "Total Revenue", value: formatPrice(counts.totalRevenue), sub: `${counts.totalOrders} total orders`, href: "/admin/orders" },
     { label: "Products", value: String(counts.totalProducts), sub: `${counts.activeProducts} active · ${counts.lowStockCount} low stock`, href: "/admin/products" },
-    { label: "Categories", value: String(counts.totalCategories), sub: "Manage images & order", href: "/admin/categories" },
+    { label: "Categories", value: String(counts.totalCategories), sub: "Manage images & catalog", href: "/admin/categories" },
     { label: "Customers & Users", value: String(counts.totalUsers), sub: `${counts.pendingOrders} pending orders`, href: "/admin/users" },
   ];
 
   return (
     <div className="space-y-6">
-      {/* KPI cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* KPI cards (2-column compact mobile app grid, 4-column desktop) */}
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {cards.map((c) => (
           <Link
             key={c.label}
             href={c.href}
-            className="rounded-2xl border border-brand-100 bg-white p-5 transition hover:border-brand-300 hover:shadow-sm"
+            className="glass-card rounded-2xl p-4 sm:p-5 active:scale-[0.98]"
           >
-            <p className="text-xs font-medium uppercase tracking-wider text-foreground/50">{c.label}</p>
-            <p className="mt-2 font-serif text-3xl font-semibold text-brand-700">{c.value}</p>
-            <p className="mt-1 text-xs text-foreground/60">{c.sub}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-foreground/55">{c.label}</p>
+            <p className="mt-1.5 font-serif text-2xl font-semibold text-brand-700 sm:text-3xl">{c.value}</p>
+            <p className="mt-1 line-clamp-1 text-[11px] text-foreground/60 sm:text-xs">{c.sub}</p>
           </Link>
         ))}
       </div>
@@ -75,24 +91,66 @@ export default function AdminDashboardPage() {
       {/* Quick Sections */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {[
-          { label: "Add / Edit Products", href: "/admin/products", icon: "👗" },
-          { label: "Category Images", href: "/admin/categories", icon: "🏷️" },
-          { label: "Manage Orders", href: "/admin/orders", icon: "📦" },
-          { label: "Manage Users", href: "/admin/users", icon: "👥" },
-          { label: "Homepage & Settings", href: "/admin/settings", icon: "⚙️" },
-        ].map((q) => (
+          { label: "Add / Edit Products", href: "/admin/products", Icon: HangerIcon },
+          { label: "Category Images", href: "/admin/categories", Icon: TagIcon },
+          { label: "Manage Orders", href: "/admin/orders", Icon: PackageIcon },
+          { label: "Manage Users", href: "/admin/users", Icon: UsersIcon },
+          { label: "Homepage & Settings", href: "/admin/settings", Icon: SettingsIcon },
+        ].map(({ label, href, Icon }) => (
           <Link
-            key={q.href}
-            href={q.href}
+            key={href}
+            href={href}
             className="flex items-center gap-2.5 rounded-xl border border-brand-100 bg-white px-4 py-3 text-xs font-semibold text-brand-700 transition hover:bg-brand-50"
           >
-            <span>{q.icon}</span>
-            <span>{q.label}</span>
+            <Icon width={16} height={16} />
+            <span>{label}</span>
           </Link>
         ))}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      {/* Sales Analytics Chart */}
+      {analytics && (
+        <SalesChart
+          days={days}
+          onDaysChange={setDays}
+          periodRevenue={analytics.periodRevenue}
+          periodOrders={analytics.periodOrders}
+          avgOrderValue={analytics.avgOrderValue}
+          data={analytics.salesChart}
+        />
+      )}
+
+      {/* Top Selling + Recent Orders + Low Stock */}
+      <div className="grid gap-6 lg:grid-cols-3">
+        {/* Top Selling Products */}
+        <section className="rounded-2xl border border-brand-100 bg-white p-5">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="font-serif text-xl font-semibold text-brand-700">Top Selling</h2>
+            <Link href="/admin/products" className="text-xs font-semibold text-brand-600 hover:underline">
+              All →
+            </Link>
+          </div>
+          <div className="divide-y divide-brand-50">
+            {(topSellingProducts || []).map((p, idx) => (
+              <div key={p._id} className="flex items-center justify-between gap-3 py-3 text-sm">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="w-4 text-xs font-bold text-gold-600">#{idx + 1}</span>
+                  <div className="relative h-10 w-9 shrink-0 overflow-hidden rounded-lg bg-brand-100">
+                    {p.images[0]?.url && <Image src={p.images[0].url} alt={p.name} fill sizes="36px" className="object-cover" />}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate font-medium text-foreground">{p.name}</p>
+                    <p className="text-xs text-foreground/55">{formatPrice(p.discountPrice ?? p.price)}</p>
+                  </div>
+                </div>
+                <span className="shrink-0 rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700">
+                  {p.sold} sold
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Recent Orders */}
         <section className="rounded-2xl border border-brand-100 bg-white p-5">
           <div className="mb-4 flex items-center justify-between">
@@ -105,7 +163,7 @@ export default function AdminDashboardPage() {
             {recentOrders.map((o) => (
               <div key={o._id} className="flex items-center justify-between py-3 text-sm">
                 <div>
-                  <p className="font-medium text-foreground">{o.orderNumber}</p>
+                  <p className="font-mono text-xs font-bold text-brand-700">{o.orderNumber}</p>
                   <p className="text-xs text-foreground/60">{o.shippingAddress.fullName} · {o.items.length} item(s)</p>
                 </div>
                 <div className="text-right">
@@ -131,7 +189,7 @@ export default function AdminDashboardPage() {
           <div className="divide-y divide-brand-50">
             {lowStockProducts.map((p) => (
               <div key={p._id} className="flex items-center justify-between gap-3 py-3 text-sm">
-                <div className="flex items-center gap-3 min-w-0">
+                <div className="flex min-w-0 items-center gap-3">
                   <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-brand-100">
                     {p.images[0]?.url && <Image src={p.images[0].url} alt={p.name} fill sizes="40px" className="object-cover" />}
                   </div>
@@ -145,7 +203,7 @@ export default function AdminDashboardPage() {
                 </span>
               </div>
             ))}
-            {!lowStockProducts.length && <p className="py-6 text-center text-xs text-foreground/50">All products well stocked!</p>}
+            {!lowStockProducts.length && <p className="py-6 text-center text-xs text-foreground/50">All products well stocked.</p>}
           </div>
         </section>
       </div>

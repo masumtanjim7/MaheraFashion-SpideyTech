@@ -97,6 +97,7 @@ export const createProduct = asyncHandler(async (req, res) => {
     discountPrice,
     images = [],
     sizes = [],
+    sizeChart,
     colors = [],
     fabric,
     stock = 0,
@@ -124,6 +125,16 @@ export const createProduct = asyncHandler(async (req, res) => {
     discountPrice: discountPrice !== "" && discountPrice !== null && discountPrice !== undefined ? Number(discountPrice) : null,
     images,
     sizes,
+    sizeChart: sizeChart
+      ? {
+          enabled: Boolean(sizeChart.enabled),
+          unit: sizeChart.unit || "inches",
+          note: sizeChart.note || "",
+          rows: Array.isArray(sizeChart.rows)
+            ? sizeChart.rows.filter((r) => r?.size?.trim())
+            : [],
+        }
+      : { enabled: false, unit: "inches", note: "", rows: [] },
     colors,
     fabric: fabric?.trim() || undefined,
     stock: Number(stock) || 0,
@@ -151,6 +162,7 @@ export const updateProduct = asyncHandler(async (req, res) => {
     discountPrice,
     images,
     sizes,
+    sizeChart,
     colors,
     fabric,
     stock,
@@ -175,6 +187,16 @@ export const updateProduct = asyncHandler(async (req, res) => {
     product.discountPrice = discountPrice !== "" && discountPrice !== null ? Number(discountPrice) : null;
   }
   if (sizes !== undefined) product.sizes = sizes;
+  if (sizeChart !== undefined) {
+    product.sizeChart = {
+      enabled: Boolean(sizeChart.enabled),
+      unit: sizeChart.unit || "inches",
+      note: sizeChart.note || "",
+      rows: Array.isArray(sizeChart.rows)
+        ? sizeChart.rows.filter((r) => r?.size?.trim())
+        : [],
+    };
+  }
   if (colors !== undefined) product.colors = colors;
   if (fabric !== undefined) product.fabric = fabric || undefined;
   if (stock !== undefined) product.stock = Number(stock);

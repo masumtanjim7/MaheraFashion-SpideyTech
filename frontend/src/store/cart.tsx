@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useSyncExternalStore } from "react";
+import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore } from "react";
 
 export interface CartItem {
   key: string; // productId::size::color
@@ -20,7 +20,10 @@ interface CartContextValue {
   items: CartItem[];
   totalItems: number;
   subtotal: number;
-  addItem: (item: Omit<CartItem, "key">) => void;
+  drawerOpen: boolean;
+  openDrawer: () => void;
+  closeDrawer: () => void;
+  addItem: (item: Omit<CartItem, "key">, options?: { openDrawer?: boolean }) => void;
   updateQuantity: (key: string, quantity: number) => void;
   removeItem: (key: string) => void;
   clearCart: () => void;
@@ -85,8 +88,12 @@ export const makeCartKey = (productId: string, size?: string, color?: string) =>
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const items = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
-  const addItem = useCallback((incoming: Omit<CartItem, "key">) => {
+  const openDrawer = useCallback(() => setDrawerOpen(true), []);
+  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+
+  const addItem = useCallback((incoming: Omit<CartItem, "key">, options?: { openDrawer?: boolean }) => {
     const key = makeCartKey(incoming.productId, incoming.size, incoming.color);
     const prev = getSnapshot();
     const existing = prev.find((x) => x.key === key);
@@ -98,6 +105,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         )
       : [...prev, { ...incoming, key }];
     writeCart(next);
+    if (options?.openDrawer !== false) {
+      setDrawerOpen(true);
+    }
   }, []);
 
   const updateQuantity = useCallback((key: string, quantity: number) => {
@@ -120,12 +130,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       items,
       totalItems: items.reduce((sum, x) => sum + x.quantity, 0),
       subtotal: items.reduce((sum, x) => sum + x.price * x.quantity, 0),
+      drawerOpen,
+      openDrawer,
+      closeDrawer,
       addItem,
       updateQuantity,
       removeItem,
       clearCart,
     }),
-    [items, addItem, updateQuantity, removeItem, clearCart]
+    [items, drawerOpen, openDrawer, closeDrawer, addItem, updateQuantity, removeItem, clearCart]
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

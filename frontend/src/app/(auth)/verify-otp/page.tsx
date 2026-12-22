@@ -54,7 +54,7 @@ function VerifyOtpForm() {
         setDevOtp(res.data.devOtp);
         sessionStorage.setItem("mahera_dev_otp", res.data.devOtp);
       }
-      setInfo("Notun 6-digit OTP pathano hoyeche!");
+      setInfo("A new 6-digit OTP has been sent to your email.");
       setCooldown(30);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not resend OTP");
@@ -67,7 +67,7 @@ function VerifyOtpForm() {
     <div className="space-y-6">
       <div className="text-center">
         <div className="mb-3 flex items-center justify-center gap-2 text-[11px] font-semibold">
-          <span className="rounded-full bg-emerald-100 px-3 py-1 text-emerald-700">✓ 1. Details</span>
+          <span className="rounded-full bg-emerald-100 px-3 py-1 text-emerald-700">1. Details</span>
           <span className="text-brand-300">→</span>
           <span className="rounded-full bg-brand-700 px-3 py-1 text-white">2. Email OTP</span>
         </div>
@@ -79,7 +79,7 @@ function VerifyOtpForm() {
 
       {devOtp && (
         <div className="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-center text-xs text-amber-900">
-          SMTP key ekhono `.env` e nai — Dev OTP: <b className="font-mono text-sm tracking-widest">{devOtp}</b>
+          Development OTP: <b className="font-mono text-sm tracking-widest">{devOtp}</b>
         </div>
       )}
 
@@ -116,7 +116,7 @@ function VerifyOtpForm() {
       </form>
 
       <div className="text-center text-xs text-foreground/70">
-        Code pan nai?{" "}
+        Didn&apos;t receive the code?{" "}
         <button
           type="button"
           onClick={handleResend}

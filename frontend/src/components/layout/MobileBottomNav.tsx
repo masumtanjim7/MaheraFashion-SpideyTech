@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BagIcon, GridIcon, HomeIcon, StoreIcon, UserIcon } from "@/components/ui/Icons";
+import { BagIcon, CloseIcon, GridIcon, HomeIcon, StoreIcon, UserIcon } from "@/components/ui/Icons";
 import { useCart } from "@/store/cart";
 import { useAuth } from "@/store/auth";
 import { getCategories } from "@/services/category.service";
@@ -50,10 +50,10 @@ export default function MobileBottomNav() {
               <button
                 type="button"
                 onClick={() => setCatSheetOpen(false)}
-                className="glass-pill grid h-8 w-8 place-items-center rounded-full text-xs text-brand-700"
+                className="glass-pill grid h-8 w-8 place-items-center rounded-full text-brand-700"
                 aria-label="Close categories"
               >
-                ✕
+                <CloseIcon width={15} height={15} />
               </button>
             </div>
 

@@ -1,10 +1,10 @@
 import { PhoneIcon, ReturnIcon, ShieldIcon, TruckIcon } from "@/components/ui/Icons";
 
 const features = [
-  { Icon: TruckIcon, title: "Fast Delivery", text: "Dhaka 1-2 din, baire 3-5 din" },
-  { Icon: ShieldIcon, title: "Cash on Delivery", text: "Hate peye taka din" },
-  { Icon: ReturnIcon, title: "Easy Exchange", text: "7 diner moddhe exchange" },
-  { Icon: PhoneIcon, title: "24/7 Support", text: "Call ba WhatsApp e jogajog" },
+  { Icon: TruckIcon, title: "Fast Delivery", text: "Dhaka 1–2 days, nationwide 3–5 days" },
+  { Icon: ShieldIcon, title: "Cash on Delivery", text: "Pay safely when you receive your parcel" },
+  { Icon: ReturnIcon, title: "Easy Exchange", text: "Hassle-free 7-day exchange policy" },
+  { Icon: PhoneIcon, title: "24/7 Support", text: "Reach us anytime via Phone or WhatsApp" },
 ];
 
 export default function Features() {

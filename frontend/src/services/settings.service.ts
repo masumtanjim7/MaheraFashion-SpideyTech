@@ -4,13 +4,14 @@ import type { SiteSettings } from "@/types";
 export const DEFAULT_SETTINGS: SiteSettings = {
   storeName: "Mahera Fashion",
   tagline: "Stay Stylish, Stay Confident",
-  announcement: "Dhaka-r bhitore delivery ৳60 · Sara Bangladesh e Cash on Delivery",
+  announcement: "Inside Dhaka delivery ৳60 · Cash on Delivery across Bangladesh",
   logo: null,
   hero: {
-    eyebrow: "Winter Eid Collection 2026",
+    eyebrow: "Winter & Eid Collection 2026",
     title: "Stay Stylish,",
     highlight: "Stay Confident",
-    subtitle: "Dhakai Jamdani theke Dubai style Abaya — handpicked fabric ar elegant design, shudhu apnar jonno.",
+    subtitle:
+      "From timeless Dhakai Jamdani to modern Dubai-style Abayas — handpicked fabrics and refined designs made just for you.",
     primaryCtaText: "Shop Now",
     primaryCtaLink: "/products",
     secondaryCtaText: "Explore Sarees",
@@ -19,10 +20,10 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   },
   promo: {
     isActive: true,
-    eyebrow: "Limited Time",
-    title: "Bridal Collection e",
+    eyebrow: "Limited Time Offer",
+    title: "Bridal Collection",
     highlight: "10% Off",
-    subtitle: "Lehenga ar Benarasi saree te special discount — stock thakte thakte order korun.",
+    subtitle: "Enjoy special savings on our signature lehengas and Benarasi sarees while stocks last.",
     buttonText: "Shop Bridal",
     buttonLink: "/products?category=lehenga",
   },
@@ -30,18 +31,27 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   payment: {
     bkashNumber: "01700-000001",
     bkashType: "Personal",
-    bkashNote: "Send Money kore apnar Transaction ID ba Screenshot niche din.",
+    bkashNote: "Send Money to this number and enter your Transaction ID or upload a screenshot below.",
     nagadNumber: "01800-000002",
     nagadType: "Personal",
-    nagadNote: "Send Money kore apnar Transaction ID ba Screenshot niche din.",
+    nagadNote: "Send Money to this number and enter your Transaction ID or upload a screenshot below.",
   },
   contact: {
     phone: "+880 1700-000000",
     whatsapp: "+880 1700-000000",
     email: "support@maherafashion.com",
     address: "Dhanmondi, Dhaka, Bangladesh",
-    facebook: "",
-    instagram: "",
+    facebook: "https://www.facebook.com/maherafashion",
+    instagram: "https://www.instagram.com/maherafashion",
+  },
+  about: {
+    eyebrow: "Our Story",
+    title: "Crafted with Love, Styled for You",
+    story:
+      "Welcome to Mahera Fashion — your trusted online destination for elegant Bangladeshi and modest women's wear. From timeless Dhakai Jamdani and Rajshahi Silk sarees to graceful abayas, comfortable kurtis, three pieces, and bridal lehengas, every piece is handpicked with care.\n\nWe believe every woman deserves to feel stylish, comfortable, and confident without overpaying. That is why we focus on authentic fabrics, neat finishing, honest pricing, and fast doorstep delivery across all 64 districts of Bangladesh.",
+    mission:
+      "To bring high-quality traditional and modern fashion directly to your home with a smooth, trustworthy shopping experience.",
+    image: null,
   },
 };
 

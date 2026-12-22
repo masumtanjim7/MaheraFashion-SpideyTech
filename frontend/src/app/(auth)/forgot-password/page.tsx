@@ -52,7 +52,7 @@ export default function ForgotPasswordPage() {
       <div className="text-center">
         <div className="mb-3 flex items-center justify-center gap-2 text-[11px] font-semibold">
           <span className={`rounded-full px-3 py-1 ${step === 1 ? "bg-brand-700 text-white" : "bg-emerald-100 text-emerald-700"}`}>
-            {step === 1 ? "1. Email" : "✓ 1. Email"}
+            1. Email
           </span>
           <span className="text-brand-300">→</span>
           <span className={`rounded-full px-3 py-1 ${step === 2 ? "bg-brand-700 text-white" : "bg-brand-100 text-brand-700/60"}`}>

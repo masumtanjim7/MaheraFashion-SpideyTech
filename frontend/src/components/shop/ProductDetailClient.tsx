@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Product } from "@/types";
 import { discountPercent, formatPrice } from "@/lib/format";
+import { trackAddToCart, trackViewContent } from "@/lib/metaPixel";
 import { useCart } from "@/store/cart";
-import { StarIcon, TruckIcon, ShieldIcon, ReturnIcon } from "@/components/ui/Icons";
+import { CheckIcon, CloseIcon, ReturnIcon, RulerIcon, ShieldIcon, StarIcon, TruckIcon } from "@/components/ui/Icons";
 import WishlistButton from "@/components/shared/WishlistButton";
 import ProductGallery from "./ProductGallery";
 
@@ -18,36 +19,62 @@ export default function ProductDetailClient({ product }: { product: Product }) {
   const [selectedColor, setSelectedColor] = useState(product.colors?.[0] ?? "");
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  const [sizeChartOpen, setSizeChartOpen] = useState(false);
 
   const unitPrice = product.discountPrice ?? product.price;
   const off = discountPercent(product.price, product.discountPrice);
   const outOfStock = product.stock <= 0;
+  const hasSizeChart = Boolean(product.sizeChart?.enabled && product.sizeChart.rows?.length);
+  const showLengthCol = Boolean(product.sizeChart?.rows?.some((r) => r.length));
+  const showWeightCol = Boolean(product.sizeChart?.rows?.some((r) => r.weight));
+  const showChestCol = Boolean(product.sizeChart?.rows?.some((r) => r.chest));
 
-  const pushToCart = () => {
-    if (outOfStock) return false;
-    addItem({
-      productId: product._id,
-      slug: product.slug,
+  const viewedProductRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (viewedProductRef.current === product._id) return;
+    viewedProductRef.current = product._id;
+    trackViewContent({
+      id: product._id,
       name: product.name,
-      image: product.images[0]?.url || "",
-      price: unitPrice,
-      regularPrice: product.price,
-      stock: product.stock,
+      category: product.category?.name,
+      value: unitPrice,
+    });
+  }, [product._id, product.name, product.category?.name, unitPrice]);
+
+  const pushToCart = (openDrawer = true) => {
+    if (outOfStock) return false;
+    addItem(
+      {
+        productId: product._id,
+        slug: product.slug,
+        name: product.name,
+        image: product.images[0]?.url || "",
+        price: unitPrice,
+        regularPrice: product.price,
+        stock: product.stock,
+        quantity: qty,
+        size: selectedSize || undefined,
+        color: selectedColor || undefined,
+      },
+      { openDrawer }
+    );
+    trackAddToCart({
+      id: product._id,
+      name: product.name,
+      value: unitPrice * qty,
       quantity: qty,
-      size: selectedSize || undefined,
-      color: selectedColor || undefined,
     });
     return true;
   };
 
   const handleAddToCart = () => {
-    if (!pushToCart()) return;
+    if (!pushToCart(true)) return;
     setAdded(true);
     setTimeout(() => setAdded(false), 2200);
   };
 
   const handleBuyNow = () => {
-    if (!pushToCart()) return;
+    if (!pushToCart(false)) return;
     router.push("/checkout");
   };
 
@@ -113,11 +140,23 @@ export default function ProductDetailClient({ product }: { product: Product }) {
         </p>
 
         {/* Sizes */}
-        {product.sizes?.length > 0 && (
+        {product.sizes?.length > 0 ? (
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-foreground/70">
-              Size: <span className="text-brand-700">{selectedSize}</span>
-            </p>
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-foreground/70">
+                Size: <span className="text-brand-700">{selectedSize}</span>
+              </p>
+              {hasSizeChart && (
+                <button
+                  type="button"
+                  onClick={() => setSizeChartOpen(true)}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 underline decoration-gold-500 underline-offset-4 hover:text-brand-600"
+                >
+                  <RulerIcon width={14} height={14} />
+                  Size Chart
+                </button>
+              )}
+            </div>
             <div className="flex flex-wrap gap-2">
               {product.sizes.map((s) => (
                 <button
@@ -135,6 +174,19 @@ export default function ProductDetailClient({ product }: { product: Product }) {
               ))}
             </div>
           </div>
+        ) : (
+          hasSizeChart && (
+            <div>
+              <button
+                type="button"
+                onClick={() => setSizeChartOpen(true)}
+                className="glass-pill inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold text-brand-700 hover:bg-white"
+              >
+                <RulerIcon width={14} height={14} />
+                View Size Chart
+              </button>
+            </div>
+          )
         )}
 
         {/* Colors */}
@@ -189,9 +241,18 @@ export default function ProductDetailClient({ product }: { product: Product }) {
               type="button"
               disabled={outOfStock}
               onClick={handleAddToCart}
-              className="flex-1 rounded-full bg-brand-700 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-700/20 transition hover:bg-brand-600 active:scale-[0.98] disabled:opacity-40"
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-brand-700 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-700/20 transition hover:bg-brand-600 active:scale-[0.98] disabled:opacity-40"
             >
-              {added ? "✓ Added to Cart" : outOfStock ? "Out of Stock" : "Add to Cart"}
+              {added ? (
+                <>
+                  <CheckIcon width={16} height={16} />
+                  Added to Cart
+                </>
+              ) : outOfStock ? (
+                "Out of Stock"
+              ) : (
+                "Add to Cart"
+              )}
             </button>
 
             <button
@@ -206,8 +267,8 @@ export default function ProductDetailClient({ product }: { product: Product }) {
 
           {added && (
             <p className="text-xs font-medium text-emerald-700">
-              Cart e add hoyeche!{" "}
-              <Link href="/cart" className="underline font-semibold">
+              Item added to your cart.{" "}
+              <Link href="/cart" className="font-semibold underline">
                 View Cart →
               </Link>
             </p>
@@ -242,6 +303,73 @@ export default function ProductDetailClient({ product }: { product: Product }) {
         </div>
       </div>
     </div>
+
+    {/* Lucid Glass Size Chart Modal */}
+    {sizeChartOpen && hasSizeChart && product.sizeChart && (
+      <div
+        onClick={() => setSizeChartOpen(false)}
+        className="fixed inset-0 z-50 flex items-center justify-center bg-brand-900/45 p-4 backdrop-blur-sm"
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="glass-nav w-full max-w-lg rounded-3xl p-6 shadow-2xl"
+        >
+          <div className="flex items-start justify-between gap-3 border-b border-brand-100 pb-3">
+            <div>
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-gold-600">
+                <RulerIcon width={13} height={13} />
+                Size Guide ({product.sizeChart.unit || "inches"})
+              </p>
+              <h3 className="mt-0.5 font-serif text-2xl font-semibold text-brand-700">{product.name}</h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSizeChartOpen(false)}
+              aria-label="Close size chart"
+              className="glass-pill grid h-8 w-8 place-items-center rounded-full text-brand-700 hover:bg-white"
+            >
+              <CloseIcon width={15} height={15} />
+            </button>
+          </div>
+
+          <div className="mt-4 overflow-x-auto rounded-2xl border border-white/80 bg-white/75">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead className="border-b border-brand-100 bg-brand-50/80 text-[11px] uppercase tracking-wider text-brand-700">
+                <tr>
+                  <th className="px-4 py-2.5">Size</th>
+                  {showChestCol && <th className="px-4 py-2.5">Chest</th>}
+                  {showLengthCol && <th className="px-4 py-2.5">Length</th>}
+                  {showWeightCol && <th className="px-4 py-2.5">Weight</th>}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-brand-50">
+                {product.sizeChart.rows.map((row, idx) => {
+                  const isCurrent = selectedSize && row.size.toLowerCase() === selectedSize.toLowerCase();
+                  return (
+                    <tr
+                      key={idx}
+                      onClick={() => {
+                        if (product.sizes.includes(row.size)) setSelectedSize(row.size);
+                      }}
+                      className={isCurrent ? "bg-brand-100/70 font-semibold text-brand-700" : "hover:bg-brand-50/40"}
+                    >
+                      <td className="px-4 py-2.5 font-semibold text-brand-700">{row.size}</td>
+                      {showChestCol && <td className="px-4 py-2.5">{row.chest || "—"}</td>}
+                      {showLengthCol && <td className="px-4 py-2.5">{row.length || "—"}</td>}
+                      {showWeightCol && <td className="px-4 py-2.5">{row.weight || "—"}</td>}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {product.sizeChart.note && (
+            <p className="mt-3 text-xs text-foreground/65">{product.sizeChart.note}</p>
+          )}
+        </div>
+      </div>
+    )}
     </>
   );
 }

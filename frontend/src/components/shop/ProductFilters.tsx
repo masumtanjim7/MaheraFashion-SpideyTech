@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import type { Category, ProductSort } from "@/types";
+import { StarIcon } from "@/components/ui/Icons";
 
 interface Props {
   categories: Category[];
@@ -62,13 +63,14 @@ export default function ProductFilters({
           <button
             type="button"
             onClick={() => updateParams({ featured: featuredOnly ? null : "true" })}
-            className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
               featuredOnly
                 ? "bg-gold-500 text-white shadow-sm"
                 : "glass-pill text-brand-700 hover:bg-white"
             }`}
           >
-            ★ Featured
+            <StarIcon width={13} height={13} />
+            Featured
           </button>
 
           <select

@@ -16,16 +16,16 @@ export const orderConfirmationTemplate = ({ order, accountCreated, tempPassword,
   const accountBlock = accountCreated
     ? `
     <div style="margin:20px 0;padding:16px;background:#fbf3f5;border:1px solid #ebc9d1;border-radius:10px">
-      <p style="margin:0 0 6px;font-size:14px;font-weight:bold;color:#6e1a3c">✨ Your Mahera Fashion Account is Ready!</p>
-      <p style="margin:0 0 8px;font-size:13px;color:#444">Amra apnar order er shathe automatic ekta account create kore diyechi jate apni sob order track korte paren:</p>
+      <p style="margin:0 0 6px;font-size:14px;font-weight:bold;color:#6e1a3c">Your Mahera Fashion Account is Ready</p>
+      <p style="margin:0 0 8px;font-size:13px;color:#444">We automatically created a customer account with your order so you can easily view and track all your orders:</p>
       <p style="margin:4px 0;font-size:13px"><b>Login Email:</b> ${email}</p>
       ${
         tempPassword
           ? `<p style="margin:4px 0;font-size:13px"><b>Temporary Password:</b> <code style="background:#fff;padding:2px 8px;border-radius:4px;font-weight:bold;color:#6e1a3c">${tempPassword}</code></p>`
-          : `<p style="margin:4px 0;font-size:13px"><b>Password:</b> Checkout e je password set korechen shetai</p>`
+          : `<p style="margin:4px 0;font-size:13px"><b>Password:</b> The password you set during checkout</p>`
       }
       <p style="margin:10px 0 0;font-size:12px;color:#666">
-        Jekono shomoy <a href="${clientUrl}/forgot-password" style="color:#6e1a3c;font-weight:bold">Forgot Password</a> diye notun password set korte parben.
+        You can reset your password anytime via <a href="${clientUrl}/forgot-password" style="color:#6e1a3c;font-weight:bold">Forgot Password</a>.
       </p>
     </div>`
     : "";
@@ -37,12 +37,12 @@ export const orderConfirmationTemplate = ({ order, accountCreated, tempPassword,
     <p style="margin:4px 0 0;font-size:12px;color:#777">Stay Stylish, Stay Confident</p>
   </div>
 
-  <h2 style="color:#2a1520;font-size:18px;margin:20px 0 6px">Order Confirmed! 🎉</h2>
+  <h2 style="color:#2a1520;font-size:18px;margin:20px 0 6px">Order Confirmed</h2>
   <p style="margin:0;font-size:13px;color:#555">
-    Hi <b>${order.shippingAddress.fullName}</b>, apnar order safely receive hoyeche.
+    Hi <b>${order.shippingAddress.fullName}</b>, thank you for shopping with us. Your order has been received.
   </p>
 
-  <div style="margin:16px 0;padding:12px 16px;background:#6e1a3c;color:#fff;border-radius:10px;display:flex;justify-content:space-between">
+  <div style="margin:16px 0;padding:12px 16px;background:#6e1a3c;color:#fff;border-radius:10px">
     <span>Order Number: <b style="color:#e3c58f">${order.orderNumber}</b></span>
   </div>
 

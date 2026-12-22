@@ -17,7 +17,7 @@ export const getSettings = asyncHandler(async (req, res) => {
 // PUT /api/v1/settings
 export const updateSettings = asyncHandler(async (req, res) => {
   const settings = await getOrCreateSettings();
-  const { storeName, tagline, announcement, logo, hero, promo, shipping, payment, contact } = req.body;
+  const { storeName, tagline, announcement, logo, hero, promo, shipping, payment, contact, about } = req.body;
 
   if (storeName !== undefined) settings.storeName = storeName;
   if (tagline !== undefined) settings.tagline = tagline;
@@ -41,6 +41,16 @@ export const updateSettings = asyncHandler(async (req, res) => {
   if (shipping) settings.shipping = { ...settings.shipping.toObject(), ...shipping };
   if (payment) settings.payment = { ...settings.payment.toObject(), ...payment };
   if (contact) settings.contact = { ...settings.contact.toObject(), ...contact };
+  if (about) {
+    if (
+      about.image !== undefined &&
+      settings.about?.image?.publicId &&
+      settings.about.image.publicId !== about.image?.publicId
+    ) {
+      deleteFromCloudinary(settings.about.image.publicId);
+    }
+    settings.about = { ...settings.about.toObject(), ...about };
+  }
 
   await settings.save();
   res.json({ success: true, data: settings });

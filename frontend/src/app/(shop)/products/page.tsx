@@ -49,7 +49,7 @@ async function CatalogContent({ searchParams }: { searchParams: Promise<SearchPa
     products = prodRes.data;
     pagination = prodRes.pagination;
   } catch {
-    return <ErrorNotice message="Products load kora jacche na. Backend server cholche kina check koro." />;
+    return <ErrorNotice message="Unable to load products right now. Please try again shortly." />;
   }
 
   const activeCatName = categories.find((c) => c.slug === category)?.name;
@@ -93,8 +93,8 @@ async function CatalogContent({ searchParams }: { searchParams: Promise<SearchPa
         </div>
       ) : (
         <div className="rounded-2xl border border-brand-100 bg-white p-12 text-center">
-          <p className="font-serif text-2xl text-brand-700">Kono product pawa jay nai</p>
-          <p className="mt-2 text-sm text-foreground/60">Filter change kore ba onno keyword diye search korun.</p>
+          <p className="font-serif text-2xl text-brand-700">No products found</p>
+          <p className="mt-2 text-sm text-foreground/60">Try adjusting your filters or searching with a different keyword.</p>
           <Link
             href="/products"
             className="mt-5 inline-block rounded-full bg-brand-700 px-6 py-2.5 text-xs font-semibold text-white hover:bg-brand-600"

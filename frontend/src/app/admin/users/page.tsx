@@ -65,7 +65,56 @@ export default function AdminUsersPage() {
         />
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-brand-100 bg-white">
+      {/* Mobile User App Cards (< md) */}
+      <div className="space-y-3 md:hidden">
+        {loading ? (
+          <div className="glass-surface rounded-2xl p-8 text-center text-sm text-foreground/50">Loading users...</div>
+        ) : (
+          users.map((u) => (
+            <div key={u._id} className="glass-surface space-y-3 rounded-2xl p-4">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="truncate font-semibold text-brand-700">{u.name}</p>
+                  <p className="truncate text-xs text-foreground/60">{u.email}</p>
+                  {u.phone && <p className="mt-0.5 text-xs text-foreground/70">{u.phone}</p>}
+                </div>
+                <span
+                  className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
+                    u.isVerified ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"
+                  }`}
+                >
+                  {u.isVerified ? "Verified" : "Unverified"}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 border-t border-brand-100 pt-2.5">
+                <select
+                  aria-label="User role"
+                  value={u.role}
+                  onChange={(e) => patchUser(u._id, { role: e.target.value as "user" | "admin" })}
+                  className="rounded-lg border border-brand-200 bg-white px-2.5 py-1.5 text-xs font-semibold capitalize outline-none"
+                >
+                  <option value="user">Role: User</option>
+                  <option value="admin">Role: Admin</option>
+                </select>
+                <button
+                  onClick={() => patchUser(u._id, { isBlocked: !u.isBlocked })}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                    u.isBlocked
+                      ? "bg-red-100 text-red-700"
+                      : "border border-brand-200 bg-white text-brand-700"
+                  }`}
+                >
+                  {u.isBlocked ? "Blocked (Unblock)" : "Active (Block)"}
+                </button>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Desktop Table (md+) */}
+      <div className="hidden overflow-hidden rounded-2xl border border-brand-100 bg-white md:block">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-brand-100 bg-brand-50/60 text-xs uppercase tracking-wider text-brand-700">

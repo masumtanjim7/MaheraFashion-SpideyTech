@@ -8,10 +8,10 @@ export default async function ProductGrid({ query }: { query: ProductQuery }) {
   try {
     products = (await getProducts(query)).data;
   } catch {
-    return <ErrorNotice message="Products load kora jacche na. Backend server cholche kina check koro." />;
+    return <ErrorNotice message="Unable to load products right now. Please try again shortly." />;
   }
 
-  if (!products.length) return <ErrorNotice message="Kono product pawa jay nai." />;
+  if (!products.length) return <ErrorNotice message="No products found." />;
 
   return (
     <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">

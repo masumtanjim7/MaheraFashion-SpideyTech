@@ -15,6 +15,25 @@ const productSchema = new mongoose.Schema(
 
     images: { type: [imageSchema], default: [] },
     sizes: { type: [String], default: [] },
+    sizeChart: {
+      enabled: { type: Boolean, default: false },
+      unit: { type: String, default: "inches" },
+      note: { type: String, default: "" },
+      rows: {
+        type: [
+          new mongoose.Schema(
+            {
+              size: { type: String, required: true, trim: true },
+              length: { type: String, default: "", trim: true },
+              weight: { type: String, default: "", trim: true },
+              chest: { type: String, default: "", trim: true },
+            },
+            { _id: false }
+          ),
+        ],
+        default: [],
+      },
+    },
     colors: { type: [String], default: [] },
     fabric: String,
 

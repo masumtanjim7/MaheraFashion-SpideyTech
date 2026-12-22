@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { Image as ImgType } from "@/types";
+import { CloseIcon } from "@/components/ui/Icons";
 
 interface Props {
   images: ImgType[];
@@ -248,10 +249,10 @@ export default function ProductGallery({ images, name, discountPercent = 0 }: Pr
               <button
                 type="button"
                 onClick={() => setLightboxOpen(false)}
-                className="ml-2 grid h-9 w-9 place-items-center rounded-full bg-white/20 text-sm font-bold hover:bg-white/30"
+                className="ml-2 grid h-9 w-9 place-items-center rounded-full bg-white/20 text-white hover:bg-white/30"
                 aria-label="Close zoom view"
               >
-                ✕
+                <CloseIcon width={16} height={16} />
               </button>
             </div>
           </div>

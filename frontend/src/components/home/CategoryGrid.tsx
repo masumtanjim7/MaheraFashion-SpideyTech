@@ -8,7 +8,7 @@ export default async function CategoryGrid() {
   try {
     categories = (await getCategories()).data;
   } catch {
-    return <ErrorNotice message="Categories load kora jacche na. Backend server cholche kina check koro." />;
+    return <ErrorNotice message="Unable to load categories right now. Please try again shortly." />;
   }
 
   return (

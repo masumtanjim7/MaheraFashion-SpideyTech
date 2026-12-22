@@ -40,7 +40,7 @@ export default function RegisterPage() {
           <span className="rounded-full bg-brand-100 px-3 py-1 text-brand-700/60">2. Email OTP</span>
         </div>
         <h1 className="font-serif text-3xl font-semibold text-brand-700">Create Account</h1>
-        <p className="mt-1 text-xs text-foreground/65">Matro 2 step — details din ar email e asha 6-digit OTP verify korun</p>
+        <p className="mt-1 text-xs text-foreground/65">Two quick steps — enter your details and verify the 6-digit email OTP.</p>
       </div>
 
       {error && (

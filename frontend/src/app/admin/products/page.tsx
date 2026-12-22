@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import type { Category, Image as ImgType, Product } from "@/types";
+import type { Category, Image as ImgType, Product, SizeChart } from "@/types";
 import {
   createProduct,
   deleteProduct,
@@ -13,6 +13,15 @@ import {
 } from "@/services/admin.service";
 import { formatPrice } from "@/lib/format";
 import ImageUploader from "@/components/admin/ImageUploader";
+import SizeChartEditor from "@/components/admin/SizeChartEditor";
+import { CloseIcon, StarIcon } from "@/components/ui/Icons";
+
+const DEFAULT_SIZE_CHART: SizeChart = {
+  enabled: false,
+  unit: "inches",
+  note: "Measurements may vary by ±0.5 inch.",
+  rows: [],
+};
 
 const EMPTY_FORM = {
   name: "",
@@ -25,6 +34,7 @@ const EMPTY_FORM = {
   sku: "",
   fabric: "",
   sizes: "S, M, L, XL",
+  sizeChart: DEFAULT_SIZE_CHART,
   colors: "",
   tags: "",
   isFeatured: false,
@@ -96,6 +106,14 @@ export default function AdminProductsPage() {
       sku: p.sku ?? "",
       fabric: p.fabric ?? "",
       sizes: (p.sizes ?? []).join(", "),
+      sizeChart: p.sizeChart
+        ? {
+            enabled: Boolean(p.sizeChart.enabled),
+            unit: p.sizeChart.unit || "inches",
+            note: p.sizeChart.note || "",
+            rows: (p.sizeChart.rows ?? []).map((r) => ({ ...r })),
+          }
+        : { ...DEFAULT_SIZE_CHART, rows: [] },
       colors: (p.colors ?? []).join(", "),
       tags: (p.tags ?? []).join(", "),
       isFeatured: Boolean(p.isFeatured),
@@ -124,6 +142,7 @@ export default function AdminProductsPage() {
       sku: form.sku.trim() || undefined,
       fabric: form.fabric.trim() || undefined,
       sizes: splitCsv(form.sizes),
+      sizeChart: form.sizeChart,
       colors: splitCsv(form.colors),
       tags: splitCsv(form.tags),
       isFeatured: form.isFeatured,
@@ -159,7 +178,7 @@ export default function AdminProductsPage() {
   };
 
   const handleDelete = async (p: Product) => {
-    if (!confirm(`"${p.name}" delete korbe? Cloudinary thekeo chhobi delete hoye jabe.`)) return;
+    if (!confirm(`Delete "${p.name}"? Its images will also be removed from Cloudinary.`)) return;
     try {
       await deleteProduct(p._id);
       setProducts((prev) => prev.filter((x) => x._id !== p._id));
@@ -212,8 +231,98 @@ export default function AdminProductsPage() {
         </button>
       </div>
 
-      {/* Table */}
-      <div className="overflow-hidden rounded-2xl border border-brand-100 bg-white">
+      {/* Mobile App Cards (< md) */}
+      <div className="space-y-3 md:hidden">
+        {loading ? (
+          <div className="glass-surface rounded-2xl p-8 text-center text-sm text-foreground/50">
+            Loading products...
+          </div>
+        ) : !products.length ? (
+          <div className="glass-surface rounded-2xl p-8 text-center text-sm text-foreground/50">
+            No products found.
+          </div>
+        ) : (
+          products.map((p) => (
+            <div key={p._id} className="glass-surface rounded-2xl p-3.5 space-y-3">
+              <div className="flex gap-3">
+                <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-xl bg-brand-100">
+                  {p.images[0]?.url && (
+                    <Image src={p.images[0].url} alt={p.name} fill sizes="64px" className="object-cover" />
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-gold-600">
+                    {p.category?.name ?? "Uncategorized"}
+                  </p>
+                  <h3 className="line-clamp-1 text-sm font-semibold text-foreground">{p.name}</h3>
+                  <div className="mt-1 flex items-baseline gap-2">
+                    <span className="text-sm font-bold text-brand-700">{formatPrice(p.discountPrice ?? p.price)}</span>
+                    {p.discountPrice && (
+                      <span className="text-xs text-foreground/40 line-through">{formatPrice(p.price)}</span>
+                    )}
+                  </div>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        p.stock === 0
+                          ? "bg-red-100 text-red-700"
+                          : p.stock <= 5
+                          ? "bg-amber-100 text-amber-800"
+                          : "bg-emerald-50 text-emerald-700"
+                      }`}
+                    >
+                      Stock: {p.stock}
+                    </span>
+                    <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-medium text-brand-700">
+                      {p.images.length} img
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-brand-100/80 pt-2.5">
+                <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={() => handleToggle(p, "isFeatured")}
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                      p.isFeatured ? "bg-gold-500 text-white" : "bg-white/80 text-foreground/60 ring-1 ring-brand-100"
+                    }`}
+                  >
+                    {p.isFeatured && <StarIcon width={10} height={10} />}
+                    {p.isFeatured ? "Featured" : "Regular"}
+                  </button>
+                  <button
+                    onClick={() => handleToggle(p, "isActive")}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                      p.isActive !== false ? "bg-emerald-100 text-emerald-800" : "bg-gray-200 text-gray-600"
+                    }`}
+                  >
+                    {p.isActive !== false ? "Active" : "Hidden"}
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={() => openEdit(p)}
+                    className="rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white active:scale-95"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    onClick={() => handleDelete(p)}
+                    className="rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-red-600 active:scale-95"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Desktop Table (md+) */}
+      <div className="hidden overflow-hidden rounded-2xl border border-brand-100 bg-white md:block">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-brand-100 bg-brand-50/60 text-xs uppercase tracking-wider text-brand-700">
@@ -281,11 +390,18 @@ export default function AdminProductsPage() {
                     <td className="px-4 py-3">
                       <button
                         onClick={() => handleToggle(p, "isFeatured")}
-                        className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition ${
                           p.isFeatured ? "bg-gold-500 text-white" : "bg-gray-100 text-gray-500 hover:bg-gray-200"
                         }`}
                       >
-                        {p.isFeatured ? "★ Featured" : "Regular"}
+                        {p.isFeatured ? (
+                          <>
+                            <StarIcon width={11} height={11} />
+                            Featured
+                          </>
+                        ) : (
+                          "Regular"
+                        )}
                       </button>
                     </td>
                     <td className="px-4 py-3">
@@ -322,16 +438,20 @@ export default function AdminProductsPage() {
         </div>
       </div>
 
-      {/* Add / Edit Modal */}
+      {/* Add / Edit Bottom-Sheet Modal (native sheet on mobile, centered on desktop) */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-xs sm:items-center sm:p-4">
+          <div className="max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-2xl sm:p-6">
             <div className="mb-5 flex items-center justify-between border-b border-brand-100 pb-3">
               <h2 className="font-serif text-2xl font-semibold text-brand-700">
                 {editingId ? "Edit Product" : "Add New Product"}
               </h2>
-              <button onClick={() => setModalOpen(false)} className="rounded-lg p-1.5 text-foreground/60 hover:bg-brand-50">
-                ✕
+              <button
+                onClick={() => setModalOpen(false)}
+                aria-label="Close modal"
+                className="rounded-lg p-1.5 text-foreground/60 hover:bg-brand-50"
+              >
+                <CloseIcon width={18} height={18} />
               </button>
             </div>
 
@@ -446,7 +566,7 @@ export default function AdminProductsPage() {
                   <input
                     value={form.sizes}
                     onChange={(e) => setForm((f) => ({ ...f, sizes: e.target.value }))}
-                    placeholder="S, M, L, XL"
+                    placeholder="S, M, L, XL (leave blank if free size)"
                     className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                   />
                 </div>
@@ -458,6 +578,14 @@ export default function AdminProductsPage() {
                     onChange={(e) => setForm((f) => ({ ...f, colors: e.target.value }))}
                     placeholder="Maroon, Gold, Black"
                     className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <SizeChartEditor
+                    value={form.sizeChart}
+                    onChange={(sizeChart) => setForm((f) => ({ ...f, sizeChart }))}
+                    availableSizes={splitCsv(form.sizes)}
                   />
                 </div>
 

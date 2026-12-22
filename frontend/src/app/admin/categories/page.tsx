@@ -10,6 +10,7 @@ import {
   updateCategory,
 } from "@/services/admin.service";
 import ImageUploader from "@/components/admin/ImageUploader";
+import { CloseIcon } from "@/components/ui/Icons";
 
 const EMPTY = {
   name: "",
@@ -107,7 +108,7 @@ export default function AdminCategoriesPage() {
   };
 
   const handleDelete = async (c: Category) => {
-    if (!confirm(`"${c.name}" category delete korbe?`)) return;
+    if (!confirm(`Delete the "${c.name}" category?`)) return;
     try {
       await deleteCategory(c._id);
       setCategories((prev) => prev.filter((x) => x._id !== c._id));
@@ -133,7 +134,7 @@ export default function AdminCategoriesPage() {
         <div>
           <h2 className="font-serif text-xl font-semibold text-brand-700">All Categories ({categories.length})</h2>
           <p className="text-xs text-foreground/60">
-            Category image set ba change korle automatic WebP te optimize hoye Cloudinary te upload hobe.
+            Uploaded category images are automatically optimized to WebP and hosted on Cloudinary.
           </p>
         </div>
         <button
@@ -200,16 +201,20 @@ export default function AdminCategoriesPage() {
         </div>
       )}
 
-      {/* Modal */}
+      {/* Bottom-Sheet Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-xs sm:items-center sm:p-4">
+          <div className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-2xl sm:p-6">
             <div className="mb-5 flex items-center justify-between border-b border-brand-100 pb-3">
               <h2 className="font-serif text-2xl font-semibold text-brand-700">
                 {editingId ? "Edit Category" : "Add Category"}
               </h2>
-              <button onClick={() => setModalOpen(false)} className="rounded-lg p-1.5 text-foreground/60 hover:bg-brand-50">
-                ✕
+              <button
+                onClick={() => setModalOpen(false)}
+                aria-label="Close modal"
+                className="rounded-lg p-1.5 text-foreground/60 hover:bg-brand-50"
+              >
+                <CloseIcon width={18} height={18} />
               </button>
             </div>
 

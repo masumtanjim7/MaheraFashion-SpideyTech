@@ -2,11 +2,11 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { NAV_LINKS } from "@/constants";
-import { SearchIcon } from "@/components/ui/Icons";
 import AnnouncementBar from "./AnnouncementBar";
 import CartBadge from "./CartBadge";
 import WishlistBadge from "./WishlistBadge";
 import AccountLink from "./AccountLink";
+import SearchTrigger from "@/components/shop/SearchOverlay";
 
 export default function Header() {
   return (
@@ -45,16 +45,9 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Right actions (mobile compact app search + cart; desktop full icons) */}
-          <div className="flex items-center gap-1 text-brand-700">
-            <Link
-              href="/products"
-              aria-label="Search"
-              className="glass-pill flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-brand-700/80 transition hover:bg-white md:p-2"
-            >
-              <SearchIcon width={18} height={18} />
-              <span className="md:hidden">Search</span>
-            </Link>
+          {/* Right actions */}
+          <div className="flex items-center gap-1.5 text-brand-700">
+            <SearchTrigger />
 
             <WishlistBadge />
             <AccountLink />

@@ -2,9 +2,20 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import type { Order, OrderStatus, PaymentStatus } from "@/types";
+import Link from "next/link";
+import type { CourierInfo, CourierProvider, Order, OrderStatus, PaymentStatus } from "@/types";
 import { deleteOrder, getAdminOrders, updateOrder } from "@/services/admin.service";
 import { formatPrice } from "@/lib/format";
+import { COURIER_LABELS, COURIER_OPTIONS, downloadCourierCsv } from "@/lib/courier";
+import {
+  CheckIcon,
+  ClockIcon,
+  CloseIcon,
+  CreditCardIcon,
+  DownloadIcon,
+  PrinterIcon,
+  TruckIcon,
+} from "@/components/ui/Icons";
 
 const ORDER_STATUSES: OrderStatus[] = [
   "pending",
@@ -24,6 +35,7 @@ export default function AdminOrdersPage() {
   const [search, setSearch] = useState("");
   const [expanded, setExpanded] = useState<string | null>(null);
   const [proofPreview, setProofPreview] = useState<string | null>(null);
+  const [courierDrafts, setCourierDrafts] = useState<Record<string, CourierInfo>>({});
   const [toast, setToast] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
   const showToast = (type: "ok" | "err", text: string) => {
@@ -50,7 +62,7 @@ export default function AdminOrdersPage() {
 
   const handleStatusChange = async (
     id: string,
-    patch: { orderStatus?: OrderStatus; paymentStatus?: PaymentStatus },
+    patch: { orderStatus?: OrderStatus; paymentStatus?: PaymentStatus; courier?: CourierInfo },
     msg = "Order updated"
   ) => {
     try {
@@ -63,7 +75,7 @@ export default function AdminOrdersPage() {
   };
 
   const handleDelete = async (o: Order) => {
-    if (!confirm(`Order ${o.orderNumber} delete korbe?`)) return;
+    if (!confirm(`Delete order ${o.orderNumber}?`)) return;
     try {
       await deleteOrder(o._id);
       setOrders((prev) => prev.filter((x) => x._id !== o._id));
@@ -71,6 +83,19 @@ export default function AdminOrdersPage() {
     } catch (e) {
       showToast("err", e instanceof Error ? e.message : "Delete failed");
     }
+  };
+
+  const getDraft = (o: Order): CourierInfo =>
+    courierDrafts[o._id] ?? {
+      provider: o.courier?.provider || "",
+      consignmentId: o.courier?.consignmentId || "",
+      trackingCode: o.courier?.trackingCode || "",
+      note: o.courier?.note || "",
+    };
+
+  const setDraftField = (o: Order, field: keyof CourierInfo, value: string) => {
+    const cur = getDraft(o);
+    setCourierDrafts((prev) => ({ ...prev, [o._id]: { ...cur, [field]: value } }));
   };
 
   return (
@@ -96,21 +121,22 @@ export default function AdminOrdersPage() {
             <button
               type="button"
               onClick={() => setProofPreview(null)}
-              className="absolute right-2 top-2 grid h-9 w-9 place-items-center rounded-full bg-white text-sm font-bold text-brand-900 shadow-lg"
+              aria-label="Close preview"
+              className="absolute right-2 top-2 grid h-9 w-9 place-items-center rounded-full bg-white text-brand-900 shadow-lg"
             >
-              ✕
+              <CloseIcon width={16} height={16} />
             </button>
           </div>
         </div>
       )}
 
-      {/* Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-100 bg-white p-4">
-        <div className="flex flex-wrap gap-1.5">
+      {/* Filters + Courier CSV Export */}
+      <div className="glass-surface flex flex-col gap-3 rounded-2xl p-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-4">
+        <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar sm:flex-wrap">
           <button
             onClick={() => setStatusFilter("")}
-            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-              !statusFilter ? "bg-brand-700 text-white" : "bg-brand-50 text-brand-700 hover:bg-brand-100"
+            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+              !statusFilter ? "bg-brand-700 text-white" : "bg-white/80 text-brand-700 hover:bg-white"
             }`}
           >
             All
@@ -119,8 +145,8 @@ export default function AdminOrdersPage() {
             <button
               key={s}
               onClick={() => setStatusFilter(s)}
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold capitalize transition ${
-                statusFilter === s ? "bg-brand-700 text-white" : "bg-brand-50 text-brand-700 hover:bg-brand-100"
+              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold capitalize transition ${
+                statusFilter === s ? "bg-brand-700 text-white" : "bg-white/80 text-brand-700 hover:bg-white"
               }`}
             >
               {s}
@@ -128,13 +154,26 @@ export default function AdminOrdersPage() {
           ))}
         </div>
 
-        <input
-          type="search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search order #, name, phone..."
-          className="w-full max-w-xs rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search order #, name, phone..."
+            className="w-full max-w-[230px] rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
+          />
+          {orders.length > 0 && (
+            <button
+              type="button"
+              onClick={() => downloadCourierCsv(orders)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 px-3.5 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-100"
+              title="Export visible orders for Steadfast / Pathao / Sundarban bulk upload"
+            >
+              <DownloadIcon width={14} height={14} />
+              Courier CSV
+            </button>
+          )}
+        </div>
       </div>
 
       {/* List */}
@@ -151,6 +190,7 @@ export default function AdminOrdersPage() {
             );
             const needsVerify =
               (o.paymentMethod === "bkash" || o.paymentMethod === "nagad") && o.paymentStatus === "pending";
+            const draft = getDraft(o);
 
             return (
               <div key={o._id} className="overflow-hidden rounded-2xl border border-brand-100 bg-white">
@@ -169,14 +209,22 @@ export default function AdminOrdersPage() {
                       >
                         {o.paymentMethod}
                       </span>
+                      {o.courier?.provider && (
+                        <span className="inline-flex items-center gap-1 rounded bg-sky-50 px-2 py-0.5 text-[10px] font-bold uppercase text-sky-800">
+                          <TruckIcon width={11} height={11} />
+                          {o.courier.provider}
+                        </span>
+                      )}
                       {needsVerify && (
-                        <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-800">
-                          ⏳ Verify Payment
+                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-800">
+                          <ClockIcon width={11} height={11} />
+                          Verify Payment
                         </span>
                       )}
                       {hasProof && o.paymentStatus === "paid" && (
-                        <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
-                          ✓ Approved
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                          <CheckIcon width={11} height={11} />
+                          Approved
                         </span>
                       )}
                     </div>
@@ -185,8 +233,8 @@ export default function AdminOrdersPage() {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3">
-                    <div className="text-right">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="mr-1 text-right">
                       <p className="text-sm font-bold text-brand-700">{formatPrice(o.total)}</p>
                       <p className="text-[11px] text-foreground/50">{o.items.length} item(s)</p>
                     </div>
@@ -217,6 +265,15 @@ export default function AdminOrdersPage() {
                       ))}
                     </select>
 
+                    <Link
+                      href={`/admin/orders/${o._id}/invoice`}
+                      className="inline-flex items-center gap-1 rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-600"
+                      title="Print A4 Invoice or 4x6 Courier Parcel Label"
+                    >
+                      <PrinterIcon width={13} height={13} />
+                      Invoice
+                    </Link>
+
                     <button
                       onClick={() => setExpanded(isOpen ? null : o._id)}
                       className="rounded-lg border border-brand-200 px-3 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-50"
@@ -228,12 +285,78 @@ export default function AdminOrdersPage() {
 
                 {isOpen && (
                   <div className="space-y-4 border-t border-brand-100 bg-brand-50/40 p-4 text-xs">
+                    {/* Courier Dispatch Card (Steadfast / Pathao / Sundarban) */}
+                    <div className="rounded-xl border border-brand-200 bg-white p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-brand-700">
+                          <TruckIcon width={15} height={15} />
+                          Courier Dispatch ({COURIER_LABELS[o.courier?.provider || ""]})
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          <Link
+                            href={`/admin/orders/${o._id}/invoice?mode=label`}
+                            className="inline-flex items-center gap-1 rounded-lg border border-brand-200 px-3 py-1 text-xs font-semibold text-brand-700 hover:bg-brand-50"
+                          >
+                            <PrinterIcon width={13} height={13} />
+                            Print 4×6 Courier Label
+                          </Link>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 grid gap-2.5 sm:grid-cols-4">
+                        <select
+                          aria-label="Courier partner"
+                          value={draft.provider}
+                          onChange={(e) => setDraftField(o, "provider", e.target.value as CourierProvider)}
+                          className="rounded-lg border border-brand-200 bg-white px-2.5 py-2 text-xs font-medium outline-none focus:border-brand-600"
+                        >
+                          {COURIER_OPTIONS.map((opt) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
+                        <input
+                          value={draft.consignmentId || ""}
+                          onChange={(e) => setDraftField(o, "consignmentId", e.target.value)}
+                          placeholder="Consignment ID"
+                          className="rounded-lg border border-brand-200 px-3 py-2 text-xs outline-none focus:border-brand-600"
+                        />
+                        <input
+                          value={draft.trackingCode || ""}
+                          onChange={(e) => setDraftField(o, "trackingCode", e.target.value)}
+                          placeholder="Courier Tracking Code"
+                          className="rounded-lg border border-brand-200 px-3 py-2 text-xs outline-none focus:border-brand-600"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleStatusChange(
+                              o._id,
+                              {
+                                courier: draft,
+                                orderStatus:
+                                  draft.provider && (o.orderStatus === "pending" || o.orderStatus === "confirmed")
+                                    ? "processing"
+                                    : o.orderStatus,
+                              },
+                              "Courier dispatch info saved"
+                            )
+                          }
+                          className="rounded-lg bg-brand-700 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-600"
+                        >
+                          Save Courier Info
+                        </button>
+                      </div>
+                    </div>
+
                     {/* Payment Proof Verification Card (bKash / Nagad) */}
                     {(o.paymentMethod === "bkash" || o.paymentMethod === "nagad" || hasProof) && (
                       <div className="rounded-xl border border-brand-200 bg-white p-4">
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                          <p className="font-semibold uppercase tracking-wider text-brand-700">
-                            💳 {o.paymentMethod.toUpperCase()} Payment Proof
+                          <p className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-wider text-brand-700">
+                            <CreditCardIcon width={15} height={15} />
+                            {o.paymentMethod.toUpperCase()} Payment Proof
                           </p>
                           <div className="flex flex-wrap gap-2">
                             {o.paymentStatus !== "paid" && (
@@ -249,9 +372,10 @@ export default function AdminOrdersPage() {
                                     "Payment approved & order confirmed!"
                                   )
                                 }
-                                className="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
                               >
-                                ✓ Approve Payment &amp; Confirm
+                                <CheckIcon width={13} height={13} />
+                                Approve Payment &amp; Confirm
                               </button>
                             )}
                             {o.paymentStatus !== "failed" && (
@@ -260,9 +384,10 @@ export default function AdminOrdersPage() {
                                 onClick={() =>
                                   handleStatusChange(o._id, { paymentStatus: "failed" }, "Payment marked as failed")
                                 }
-                                className="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
                               >
-                                ✕ Reject Payment
+                                <CloseIcon width={13} height={13} />
+                                Reject Payment
                               </button>
                             )}
                           </div>

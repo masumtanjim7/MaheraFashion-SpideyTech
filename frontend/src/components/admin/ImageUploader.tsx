@@ -5,6 +5,7 @@ import Image from "next/image";
 import type { Image as ImgType } from "@/types";
 import { uploadSingleImage, deleteUploadedImage, type ImagePreset } from "@/services/admin.service";
 import { formatBytes, preOptimizeFile } from "@/lib/imageClient";
+import { BoltIcon, CloseIcon } from "@/components/ui/Icons";
 
 interface UploadStat {
   name: string;
@@ -191,7 +192,10 @@ export default function ImageUploader({
       {/* Optimization savings feedback */}
       {stats.length > 0 && (
         <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
-          <p className="font-semibold">⚡ Image Optimizer Active (WebP):</p>
+          <p className="flex items-center gap-1.5 font-semibold">
+            <BoltIcon width={14} height={14} />
+            Image Optimizer Active (WebP):
+          </p>
           <ul className="mt-1 space-y-0.5">
             {stats.map((s, i) => (
               <li key={i}>
@@ -233,9 +237,9 @@ export default function ImageUploader({
                 type="button"
                 onClick={() => handleRemove(i)}
                 aria-label="Remove image"
-                className="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-red-600/90 text-[11px] font-bold text-white hover:bg-red-700"
+                className="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-red-600/90 text-white hover:bg-red-700"
               >
-                ✕
+                <CloseIcon width={12} height={12} />
               </button>
 
               {multiple && (

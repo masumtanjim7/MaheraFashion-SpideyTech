@@ -64,6 +64,20 @@ export interface Category {
   productCount?: number;
 }
 
+export interface SizeChartRow {
+  size: string;
+  length: string;
+  weight: string;
+  chest?: string;
+}
+
+export interface SizeChart {
+  enabled: boolean;
+  unit: string;
+  note?: string;
+  rows: SizeChartRow[];
+}
+
 export interface Product {
   _id: string;
   name: string;
@@ -75,6 +89,7 @@ export interface Product {
   discountPrice: number | null;
   images: Image[];
   sizes: string[];
+  sizeChart?: SizeChart;
   colors: string[];
   fabric?: string;
   stock: number;
@@ -89,6 +104,14 @@ export interface Product {
 
 export type OrderStatus = "pending" | "confirmed" | "processing" | "shipped" | "delivered" | "cancelled";
 export type PaymentStatus = "pending" | "paid" | "failed" | "refunded";
+export type CourierProvider = "" | "steadfast" | "pathao" | "sundarban" | "redx" | "own";
+
+export interface CourierInfo {
+  provider: CourierProvider;
+  consignmentId?: string;
+  trackingCode?: string;
+  note?: string;
+}
 
 export interface OrderItem {
   product: string;
@@ -121,6 +144,7 @@ export interface Order {
     screenshot?: Image | null;
   };
   orderStatus: OrderStatus;
+  courier?: CourierInfo;
   subtotal: number;
   shippingFee: number;
   discount: number;
@@ -176,6 +200,20 @@ export interface SiteSettings {
     facebook: string;
     instagram: string;
   };
+  about?: {
+    eyebrow: string;
+    title: string;
+    story: string;
+    mission: string;
+    image?: Image | null;
+  };
+}
+
+export interface SalesPoint {
+  date: string;
+  label: string;
+  revenue: number;
+  orders: number;
 }
 
 export interface DashboardStats {
@@ -189,8 +227,16 @@ export interface DashboardStats {
     pendingOrders: number;
     totalRevenue: number;
   };
+  analytics: {
+    days: number;
+    periodRevenue: number;
+    periodOrders: number;
+    avgOrderValue: number;
+    salesChart: SalesPoint[];
+  };
   recentOrders: Order[];
   lowStockProducts: Product[];
+  topSellingProducts: Product[];
 }
 
 export type ProductSort = "newest" | "price_asc" | "price_desc" | "popular" | "rating";

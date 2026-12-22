@@ -50,7 +50,7 @@ function LoginForm() {
 
       {nextUrl.startsWith("/admin") && (
         <div className="rounded-xl border border-gold-300 bg-gold-300/20 px-3.5 py-2.5 text-xs text-brand-700">
-          Admin Panel e dhukte hole Admin account diye login korun.
+          Please sign in with an administrator account to access the Admin Panel.
         </div>
       )}
 

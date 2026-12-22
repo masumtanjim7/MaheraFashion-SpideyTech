@@ -8,6 +8,7 @@ import { getMyWishlistApi } from "@/services/auth.service";
 import { api } from "@/lib/api";
 import type { PaginatedResponse, Product } from "@/types";
 import ProductCard from "@/components/shared/ProductCard";
+import { HeartIcon } from "@/components/ui/Icons";
 
 export default function WishlistPage() {
   const { user } = useAuth();
@@ -59,7 +60,7 @@ export default function WishlistPage() {
               <Link href="/login?next=/wishlist" className="font-semibold text-brand-700 underline">
                 Sign in
               </Link>{" "}
-              korle apnar wishlist account er shathe sync hoye jabe.
+              to sync your saved wishlist items across devices.
             </p>
           )}
         </div>
@@ -79,10 +80,12 @@ export default function WishlistPage() {
         </div>
       ) : (
         <div className="glass-surface mx-auto max-w-xl rounded-3xl p-12 text-center">
-          <p className="text-4xl">🤍</p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold text-brand-700">Wishlist is Empty</h2>
+          <div className="glass-pill mx-auto grid h-14 w-14 place-items-center rounded-2xl text-brand-600">
+            <HeartIcon width={26} height={26} />
+          </div>
+          <h2 className="mt-4 font-serif text-3xl font-semibold text-brand-700">Your Wishlist is Empty</h2>
           <p className="mt-2 text-sm text-foreground/65">
-            Pochonder product er heart icon e click kore save kore rakhun!
+            Tap the heart icon on any product to save your favorites here.
           </p>
           <Link
             href="/products"

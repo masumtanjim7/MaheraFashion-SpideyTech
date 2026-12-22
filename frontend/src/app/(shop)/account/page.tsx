@@ -13,6 +13,7 @@ import {
 } from "@/services/auth.service";
 import type { Order } from "@/types";
 import { formatPrice } from "@/lib/format";
+import { HeartIcon } from "@/components/ui/Icons";
 
 type Tab = "orders" | "addresses" | "profile";
 
@@ -169,9 +170,10 @@ export default function AccountPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/wishlist"
-            className="glass-pill rounded-full px-4 py-2 text-xs font-semibold text-brand-700 hover:bg-white"
+            className="glass-pill inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-brand-700 hover:bg-white"
           >
-            ♥ Wishlist
+            <HeartIcon width={14} height={14} />
+            Wishlist
           </Link>
           <Link
             href="/track-order"
@@ -217,7 +219,7 @@ export default function AccountPage() {
           ) : !orders.length ? (
             <div className="glass-surface rounded-3xl p-10 text-center">
               <p className="font-serif text-2xl text-brand-700">No orders yet</p>
-              <p className="mt-1 text-xs text-foreground/60">Apnar prothom order place korun!</p>
+              <p className="mt-1 text-xs text-foreground/60">Explore our collection and place your first order.</p>
               <Link
                 href="/products"
                 className="mt-5 inline-block rounded-full bg-brand-700 px-6 py-2.5 text-xs font-semibold text-white"

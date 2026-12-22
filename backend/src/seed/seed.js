@@ -14,13 +14,13 @@ const img = (text, bg = "f5e6e8", fg = "8a2846") => ({
 });
 
 const categoriesData = [
-  { name: "Saree", description: "Jamdani, Katan, Silk o Cotton saree" },
-  { name: "Three Piece", description: "Unstitched o stitched three piece" },
-  { name: "Kurti", description: "Daily wear o party kurti" },
-  { name: "Abaya", description: "Modest abaya collection" },
-  { name: "Hijab", description: "Georgette, Jersey o Chiffon hijab" },
-  { name: "Lehenga", description: "Bridal o party lehenga" },
-  { name: "Accessories", description: "Jewellery, bag o aro onek kichu" },
+  { name: "Saree", description: "Jamdani, Katan, Silk, and Cotton sarees" },
+  { name: "Three Piece", description: "Unstitched and stitched three-piece sets" },
+  { name: "Kurti", description: "Everyday and festive kurtis" },
+  { name: "Abaya", description: "Elegant modest abaya collection" },
+  { name: "Hijab", description: "Georgette, Jersey, and Chiffon hijabs" },
+  { name: "Lehenga", description: "Bridal and party wear lehengas" },
+  { name: "Accessories", description: "Jewellery, bags, and fashion accessories" },
 ];
 
 // [name, category, price, discountPrice, stock, fabric, colors, sizes, featured]
@@ -52,9 +52,9 @@ const productsData = [
 ];
 
 const descriptionFor = (name, fabric) =>
-  `${name} — Mahera Fashion er exclusive collection theke. ${
-    fabric ? `Premium ${fabric} fabric, ` : ""
-  }aramdayok o elegant design, jekono occasion er jonno perfect.`;
+  `${name} — from the exclusive Mahera Fashion collection. ${
+    fabric ? `Crafted from premium ${fabric} fabric, offering ` : "Designed for "
+  }lasting comfort and timeless elegance for any occasion.`;
 
 const importData = async () => {
   await destroyData(false);

@@ -5,6 +5,7 @@ import {
   getMyOrders,
   trackOrder,
   getOrders,
+  getOrderById,
   updateOrder,
   deleteOrder,
 } from "../controllers/order.controller.js";
@@ -18,6 +19,7 @@ router.get("/my", protect, getMyOrders);
 
 // Admin
 router.get("/", protect, requireAdmin, getOrders);
+router.get("/:id", protect, requireAdmin, getOrderById);
 router.patch("/:id", protect, requireAdmin, updateOrder);
 router.delete("/:id", protect, requireAdmin, deleteOrder);
 

@@ -41,6 +41,16 @@ const orderSchema = new mongoose.Schema(
       enum: ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"],
       default: "pending",
     },
+    courier: {
+      provider: {
+        type: String,
+        enum: ["", "steadfast", "pathao", "sundarban", "redx", "own"],
+        default: "",
+      },
+      consignmentId: { type: String, default: "" },
+      trackingCode: { type: String, default: "" },
+      note: { type: String, default: "" },
+    },
 
     subtotal: { type: Number, required: true },
     shippingFee: { type: Number, default: 0 },

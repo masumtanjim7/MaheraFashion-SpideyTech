@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useCart } from "@/store/cart";
 import { formatPrice } from "@/lib/format";
 import { getSiteSettings } from "@/services/admin.service";
+import { BagIcon, CheckCircleIcon } from "@/components/ui/Icons";
 
 export default function CartPage() {
   const { items, subtotal, totalItems, updateQuantity, removeItem, clearCart } = useCart();
@@ -27,18 +28,22 @@ export default function CartPage() {
 
   if (!items.length) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
-        <p className="text-4xl">🛍️</p>
-        <h1 className="mt-4 font-serif text-4xl font-semibold text-brand-700">Your Cart is Empty</h1>
-        <p className="mt-2 text-sm text-foreground/60">
-          Apnar pochonder Saree, Three Piece ba Abaya add korun!
-        </p>
-        <Link
-          href="/products"
-          className="mt-8 inline-block rounded-full bg-brand-700 px-8 py-3 text-sm font-semibold text-white transition hover:bg-brand-600"
-        >
-          Browse Products
-        </Link>
+      <div className="mx-auto max-w-xl px-4 py-20 text-center sm:px-6">
+        <div className="glass-surface rounded-3xl p-10">
+          <div className="glass-pill mx-auto grid h-14 w-14 place-items-center rounded-2xl text-brand-600">
+            <BagIcon width={26} height={26} />
+          </div>
+          <h1 className="mt-4 font-serif text-4xl font-semibold text-brand-700">Your Cart is Empty</h1>
+          <p className="mt-2 text-sm text-foreground/65">
+            Discover our curated sarees, three pieces, kurtis, and abayas to add to your bag.
+          </p>
+          <Link
+            href="/products"
+            className="mt-7 inline-block rounded-full bg-brand-700 px-8 py-3 text-sm font-semibold text-white transition hover:bg-brand-600"
+          >
+            Browse Products
+          </Link>
+        </div>
       </div>
     );
   }
@@ -65,7 +70,10 @@ export default function CartPage() {
       {shipping.freeShippingThreshold > 0 && (
         <div className="glass-surface mb-6 rounded-2xl p-4 text-xs">
           {isFree ? (
-            <p className="font-semibold text-emerald-700">🎉 Congratulations! You unlocked FREE delivery!</p>
+            <p className="flex items-center gap-1.5 font-semibold text-emerald-700">
+              <CheckCircleIcon width={15} height={15} />
+              Congratulations! You unlocked FREE delivery.
+            </p>
           ) : (
             <p className="text-foreground/70">
               Add <b className="text-brand-700">{formatPrice(remainingForFree)}</b> more for{" "}

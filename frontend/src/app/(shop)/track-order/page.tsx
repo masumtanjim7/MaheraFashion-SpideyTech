@@ -5,6 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { trackOrderApi } from "@/services/auth.service";
 import type { Order, OrderStatus } from "@/types";
 import { formatPrice } from "@/lib/format";
+import { COURIER_LABELS } from "@/lib/courier";
+import { CheckIcon, CloseIcon, TruckIcon } from "@/components/ui/Icons";
 
 const STEPS: { key: OrderStatus; label: string; desc: string }[] = [
   { key: "pending", label: "Order Placed", desc: "Order received" },
@@ -68,7 +70,7 @@ function TrackOrderContent() {
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-600">Live Status</p>
         <h1 className="mt-1 font-serif text-4xl font-semibold text-brand-700 sm:text-5xl">Track Your Order</h1>
         <p className="mt-2 text-sm text-foreground/65">
-          Order Number ar Phone Number diye apnar parcel er live obostha dekhun.
+          Enter your Order Number and Phone Number to check the live delivery status of your parcel.
         </p>
       </div>
 
@@ -117,8 +119,9 @@ function TrackOrderContent() {
 
           {/* Status Timeline */}
           {order.orderStatus === "cancelled" ? (
-            <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-center">
-              <p className="text-lg font-semibold text-red-700">✕ This order was cancelled</p>
+            <div className="flex items-center justify-center gap-2 rounded-2xl border border-red-200 bg-red-50 p-5 text-center">
+              <CloseIcon width={18} height={18} className="text-red-700" />
+              <p className="text-base font-semibold text-red-700">This order has been cancelled</p>
             </div>
           ) : (
             <div className="grid grid-cols-5 gap-2">
@@ -134,7 +137,7 @@ function TrackOrderContent() {
                           : "bg-brand-100 text-brand-700/45"
                       } ${active ? "ring-4 ring-gold-300" : ""}`}
                     >
-                      {done ? "✓" : i + 1}
+                      {done ? <CheckIcon width={15} height={15} /> : i + 1}
                     </div>
                     <p className={`mt-2 text-[11px] font-semibold ${done ? "text-brand-700" : "text-foreground/45"}`}>
                       {step.label}
@@ -175,6 +178,24 @@ function TrackOrderContent() {
                 <p className="mt-1.5 font-medium text-brand-700">
                   Payment: {order.paymentMethod.toUpperCase()} ({order.paymentStatus})
                 </p>
+                {order.courier?.provider && (
+                  <div className="mt-2 border-t border-brand-100 pt-2">
+                    <p className="inline-flex items-center gap-1.5 font-semibold text-brand-700">
+                      <TruckIcon width={14} height={14} />
+                      Courier: {COURIER_LABELS[order.courier.provider]}
+                    </p>
+                    {order.courier.trackingCode && (
+                      <p className="mt-0.5 font-mono text-[11px] text-foreground/75">
+                        Tracking Code: <b>{order.courier.trackingCode}</b>
+                      </p>
+                    )}
+                    {order.courier.consignmentId && (
+                      <p className="font-mono text-[11px] text-foreground/75">
+                        Consignment ID: <b>{order.courier.consignmentId}</b>
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </div>

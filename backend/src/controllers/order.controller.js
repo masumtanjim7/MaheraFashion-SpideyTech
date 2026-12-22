@@ -197,15 +197,30 @@ export const getOrders = asyncHandler(async (req, res) => {
   res.json({ success: true, data: orders });
 });
 
+// GET /api/v1/orders/:id (Admin - single order for invoice/details)
+export const getOrderById = asyncHandler(async (req, res) => {
+  const order = await Order.findById(req.params.id).populate("user", "name email phone").lean();
+  if (!order) throw new ApiError(404, "Order not found");
+  res.json({ success: true, data: order });
+});
+
 // PATCH /api/v1/orders/:id
 export const updateOrder = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id);
   if (!order) throw new ApiError(404, "Order not found");
 
-  const { orderStatus, paymentStatus, note } = req.body;
+  const { orderStatus, paymentStatus, note, courier } = req.body;
   if (orderStatus !== undefined) order.orderStatus = orderStatus;
   if (paymentStatus !== undefined) order.paymentStatus = paymentStatus;
   if (note !== undefined) order.note = note;
+  if (courier !== undefined) {
+    order.courier = {
+      provider: courier.provider ?? order.courier?.provider ?? "",
+      consignmentId: courier.consignmentId ?? order.courier?.consignmentId ?? "",
+      trackingCode: courier.trackingCode ?? order.courier?.trackingCode ?? "",
+      note: courier.note ?? order.courier?.note ?? "",
+    };
+  }
 
   await order.save();
   const populated = await order.populate("user", "name email phone");
