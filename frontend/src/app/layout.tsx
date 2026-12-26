@@ -26,21 +26,58 @@ export const viewport: Viewport = {
 };
 
 const metaDomainVerification = process.env.META_DOMAIN_VERIFICATION?.trim();
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
   title: {
-    default: "Mahera Fashion — Stay Stylish, Stay Confident",
+    default: "Mahera Fashion — Stay Stylish, Stay Confident | Online Fashion Store Bangladesh",
     template: "%s | Mahera Fashion",
   },
   description:
-    "Shop authentic sarees, three pieces, kurtis, abayas, hijabs, lehengas, and accessories at Mahera Fashion.",
-  ...(metaDomainVerification
+    "Shop authentic Bangladeshi women's fashion at Mahera Fashion — Three Piece, Dhakai Jamdani & Silk Sarees, Kurtis, Modest Abayas, Hijabs, and Bridal Lehengas with nationwide Cash on Delivery.",
+  keywords: [
+    "Mahera Fashion",
+    "Mahera Fashion Bangladesh",
+    "maherafashion.com",
+    "online fashion store Bangladesh",
+    "three piece Bangladesh",
+    "saree online Bangladesh",
+    "Dhakai Jamdani saree",
+    "kurti online Dhaka",
+    "abaya collection Bangladesh",
+    "bridal lehenga Bangladesh",
+    "women clothing Dhaka",
+  ],
+  authors: [{ name: "Mahera Fashion", url: env.siteUrl }],
+  creator: "Mahera Fashion",
+  publisher: "Mahera Fashion",
+  category: "shopping",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  ...(metaDomainVerification || googleVerification
     ? {
         verification: {
-          other: {
-            "facebook-domain-verification": metaDomainVerification,
-          },
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(metaDomainVerification
+            ? {
+                other: {
+                  "facebook-domain-verification": metaDomainVerification,
+                },
+              }
+            : {}),
         },
       }
     : {}),
@@ -50,19 +87,14 @@ export const metadata: Metadata = {
     statusBarStyle: "default",
     title: "Mahera Fashion",
   },
-  icons: {
-    icon: [
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
-    ],
-    apple: "/icons/apple-touch-icon.png",
-  },
   openGraph: {
     type: "website",
+    locale: "en_BD",
+    url: env.siteUrl,
     siteName: "Mahera Fashion",
     title: "Mahera Fashion — Stay Stylish, Stay Confident",
     description:
-      "Authentic Dhakai Jamdani, Silk sarees, three pieces, kurtis, abayas, and bridal wear delivered across Bangladesh.",
+      "Authentic Bangladeshi and modest women's fashion — Three Piece, Sarees, Kurtis, Abayas, and Bridal wear delivered across all 64 districts.",
     images: [{ url: "/brandlogo.jpg", width: 1254, height: 1254, alt: "Mahera Fashion" }],
   },
   twitter: {
@@ -73,10 +105,44 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${env.siteUrl}/#organization`,
+      name: "Mahera Fashion",
+      url: env.siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${env.siteUrl}/brandlogo.jpg`,
+      },
+      slogan: "Stay Stylish, Stay Confident",
+      areaServed: { "@type": "Country", name: "Bangladesh" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${env.siteUrl}/#website`,
+      url: env.siteUrl,
+      name: "Mahera Fashion",
+      publisher: { "@id": `${env.siteUrl}/#organization` },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${env.siteUrl}/products?search={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+  ],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${cormorant.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <Suspense fallback={null}>
           <MetaPixel />
         </Suspense>

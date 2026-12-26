@@ -13,6 +13,9 @@ export const resendOtpApi = (body: { email: string; purpose?: "verify" | "reset"
 export const loginApi = (body: { email: string; password: string }) =>
   api<ApiResponse<User>>("/auth/login", { method: "POST", body });
 
+export const adminLoginApi = (body: { email: string; password: string }) =>
+  api<ApiResponse<User>>("/auth/admin/login", { method: "POST", body });
+
 export const logoutApi = () => api<ApiResponse<null>>("/auth/logout", { method: "POST" });
 
 export const getMeApi = () => api<ApiResponse<User>>("/auth/me");

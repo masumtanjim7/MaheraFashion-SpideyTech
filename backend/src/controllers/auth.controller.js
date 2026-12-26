@@ -120,7 +120,7 @@ export const resendOtp = asyncHandler(async (req, res) => {
   });
 });
 
-// POST /api/v1/auth/login
+// POST /api/v1/auth/login (Customer Login)
 export const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
   if (!email || !password) throw new ApiError(400, "Email and password are required");
@@ -128,6 +128,9 @@ export const login = asyncHandler(async (req, res) => {
   const user = await User.findOne({ email: email.trim().toLowerCase() }).select("+password");
   if (!user || !(await user.comparePassword(password))) {
     throw new ApiError(401, "Invalid email or password");
+  }
+  if (user.role === "admin") {
+    throw new ApiError(403, "Please sign in through the Admin Portal (/admin/login).");
   }
   if (user.isBlocked) {
     throw new ApiError(403, "Your account has been suspended. Please contact support.");
@@ -138,6 +141,26 @@ export const login = asyncHandler(async (req, res) => {
 
   setAuthCookies(res, user);
   res.json({ success: true, message: "Logged in successfully", data: safeUser(user) });
+});
+
+// POST /api/v1/auth/admin/login (Administrator Portal Login)
+export const adminLogin = asyncHandler(async (req, res) => {
+  const { email, password } = req.body;
+  if (!email || !password) throw new ApiError(400, "Email and password are required");
+
+  const user = await User.findOne({ email: email.trim().toLowerCase() }).select("+password");
+  if (!user || !(await user.comparePassword(password))) {
+    throw new ApiError(401, "Invalid administrator email or password");
+  }
+  if (user.role !== "admin") {
+    throw new ApiError(403, "Access denied. Administrator credentials required.");
+  }
+  if (user.isBlocked) {
+    throw new ApiError(403, "This administrator account is disabled.");
+  }
+
+  setAuthCookies(res, user);
+  res.json({ success: true, message: "Administrator authenticated", data: safeUser(user) });
 });
 
 // POST /api/v1/auth/logout

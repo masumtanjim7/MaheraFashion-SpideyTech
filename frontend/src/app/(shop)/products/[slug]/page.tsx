@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProductBySlug, getProducts } from "@/services/product.service";
 import type { Product } from "@/types";
+import { env } from "@/lib/env";
 import { formatPrice } from "@/lib/format";
 import ProductDetailClient from "@/components/shop/ProductDetailClient";
 import ProductCard from "@/components/shared/ProductCard";
@@ -25,8 +26,12 @@ export async function generateMetadata({
     return {
       title,
       description,
+      alternates: {
+        canonical: `/products/${encodeURIComponent(product.slug)}`,
+      },
       openGraph: {
         type: "website",
+        url: `${env.siteUrl}/products/${encodeURIComponent(product.slug)}`,
         title: `${title} | Mahera Fashion`,
         description,
         images: [{ url: image, width: 1200, height: 1600, alt: product.name }],
@@ -63,8 +68,43 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
     related = [];
   }
 
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    image: product.images.map((i) => i.url),
+    sku: product.sku || product._id,
+    brand: {
+      "@type": "Brand",
+      name: product.brand || "Mahera Fashion",
+    },
+    offers: {
+      "@type": "Offer",
+      url: `${env.siteUrl}/products/${encodeURIComponent(product.slug)}`,
+      priceCurrency: "BDT",
+      price: product.discountPrice ?? product.price,
+      availability:
+        product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition",
+    },
+    ...(product.ratings?.count > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: product.ratings.average,
+            reviewCount: product.ratings.count,
+          },
+        }
+      : {}),
+  };
+
   return (
     <div className="mx-auto max-w-7xl space-y-16 px-4 py-10 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
       <nav className="flex items-center gap-2 text-xs text-foreground/60">
         <Link href="/" className="hover:text-brand-600">Home</Link>
         <span>/</span>

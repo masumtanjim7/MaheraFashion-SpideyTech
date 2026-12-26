@@ -9,7 +9,8 @@ import { useAuth } from "@/store/auth";
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const nextUrl = searchParams.get("next") || "/account";
+  const rawNext = searchParams.get("next") || "/account";
+  const nextUrl = rawNext.startsWith("/admin") ? "/account" : rawNext;
   const { setUser } = useAuth();
 
   const [email, setEmail] = useState("");
@@ -25,11 +26,7 @@ function LoginForm() {
     try {
       const res = await loginApi({ email, password });
       setUser(res.data);
-      if (nextUrl.startsWith("/admin") && res.data.role !== "admin") {
-        router.push("/account");
-      } else {
-        router.push(nextUrl);
-      }
+      router.push(nextUrl);
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Login failed";
       setError(msg);
@@ -44,15 +41,9 @@ function LoginForm() {
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <h1 className="font-serif text-3xl font-semibold text-brand-700">Welcome Back</h1>
-        <p className="mt-1 text-xs text-foreground/65">Log in to manage your orders, wishlist & profile</p>
+        <h1 className="font-serif text-3xl font-semibold text-brand-700">Customer Sign In</h1>
+        <p className="mt-1 text-xs text-foreground/65">Sign in to manage your orders, wishlist &amp; saved addresses</p>
       </div>
-
-      {nextUrl.startsWith("/admin") && (
-        <div className="rounded-xl border border-gold-300 bg-gold-300/20 px-3.5 py-2.5 text-xs text-brand-700">
-          Please sign in with an administrator account to access the Admin Panel.
-        </div>
-      )}
 
       {error && (
         <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">

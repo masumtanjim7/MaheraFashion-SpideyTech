@@ -46,9 +46,9 @@ export default async function Hero() {
 
             <dl className="mt-7 grid grid-cols-3 gap-2.5 sm:mt-10 sm:max-w-md sm:gap-3">
               {[
-                ["18+", "Products"],
-                ["7", "Categories"],
+                ["100%", "Authentic"],
                 ["64", "Districts"],
+                ["7-Day", "Exchange"],
               ].map(([n, l]) => (
                 <div key={l} className="glass-pill rounded-2xl px-3 py-2.5 text-center sm:text-left">
                   <dt className="font-serif text-2xl font-semibold text-brand-700 sm:text-3xl">{n}</dt>

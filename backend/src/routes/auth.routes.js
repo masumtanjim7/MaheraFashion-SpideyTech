@@ -4,6 +4,7 @@ import {
   verifyOtp,
   resendOtp,
   login,
+  adminLogin,
   logout,
   getMe,
   forgotPassword,
@@ -17,6 +18,7 @@ router.post("/register", register);
 router.post("/verify-otp", verifyOtp);
 router.post("/resend-otp", resendOtp);
 router.post("/login", login);
+router.post("/admin/login", adminLogin);
 router.post("/logout", logout);
 router.get("/me", protect, getMe);
 router.post("/forgot-password", forgotPassword);

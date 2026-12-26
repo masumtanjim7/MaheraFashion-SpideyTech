@@ -1,0 +1,27 @@
+import type { MetadataRoute } from "next";
+import { env } from "@/lib/env";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: [
+          "/admin",
+          "/admin/",
+          "/api/",
+          "/account",
+          "/cart",
+          "/checkout",
+          "/login",
+          "/register",
+          "/verify-otp",
+          "/forgot-password",
+        ],
+      },
+    ],
+    sitemap: `${env.siteUrl}/sitemap.xml`,
+    host: env.siteUrl,
+  };
+}

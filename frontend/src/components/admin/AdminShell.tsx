@@ -34,14 +34,18 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const { user, loading, logout } = useAuth();
   const [moreOpen, setMoreOpen] = useState(false);
 
+  const isLoginRoute = pathname === "/admin/login";
+
   useEffect(() => {
-    if (loading) return;
-    if (!user) {
-      router.replace(`/login?next=${encodeURIComponent(pathname || "/admin")}`);
-    } else if (user.role !== "admin") {
-      router.replace("/account");
+    if (isLoginRoute || loading) return;
+    if (!user || user.role !== "admin") {
+      router.replace(`/admin/login?next=${encodeURIComponent(pathname || "/admin")}`);
     }
-  }, [loading, user, router, pathname]);
+  }, [isLoginRoute, loading, user, router, pathname]);
+
+  if (isLoginRoute) {
+    return <>{children}</>;
+  }
 
   if (loading || !user || user.role !== "admin") {
     return (
@@ -67,7 +71,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const handleLogout = async () => {
     setMoreOpen(false);
     await logout();
-    router.push("/login");
+    router.push("/admin/login");
   };
 
   return (
