@@ -39,6 +39,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   contact: {
     phone: "+880 1700-000000",
     whatsapp: "+880 1700-000000",
+    whatsappEnabled: true,
+    whatsappMessage: "Hello Mahera Fashion! I would like to inquire about your collection.",
     email: "support@maherafashion.com",
     address: "Dhanmondi, Dhaka, Bangladesh",
     facebook: "https://www.facebook.com/maherafashion",

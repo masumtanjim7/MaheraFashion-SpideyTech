@@ -195,6 +195,8 @@ export interface SiteSettings {
   contact: {
     phone: string;
     whatsapp: string;
+    whatsappEnabled?: boolean;
+    whatsappMessage?: string;
     email: string;
     address: string;
     facebook: string;

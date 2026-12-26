@@ -573,8 +573,25 @@ export default function AdminSettingsPage() {
         )}
 
         {tab === "contact" && (
-          <div className="space-y-4">
-            <h2 className="font-serif text-2xl font-semibold text-brand-700">Contact & Social Links</h2>
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-serif text-2xl font-semibold text-brand-700">Contact, WhatsApp &amp; Social Links</h2>
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200">
+                <input
+                  type="checkbox"
+                  checked={settings.contact.whatsappEnabled !== false}
+                  onChange={(e) =>
+                    setSettings({
+                      ...settings,
+                      contact: { ...settings.contact, whatsappEnabled: e.target.checked },
+                    })
+                  }
+                  className="h-4 w-4 accent-emerald-600"
+                />
+                Show Floating WhatsApp Button
+              </label>
+            </div>
+
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label className="mb-1 block text-xs font-semibold text-foreground/70">Phone</label>
@@ -585,10 +602,29 @@ export default function AdminSettingsPage() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-foreground/70">WhatsApp</label>
+                <label className="mb-1 block text-xs font-semibold text-foreground/70">
+                  WhatsApp Number (used for floating button)
+                </label>
                 <input
                   value={settings.contact.whatsapp}
                   onChange={(e) => setSettings({ ...settings, contact: { ...settings.contact, whatsapp: e.target.value } })}
+                  placeholder="+880 17XX-XXXXXX"
+                  className="w-full rounded-xl border border-emerald-300 bg-emerald-50/30 px-3.5 py-2 text-sm outline-none focus:border-emerald-600"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="mb-1 block text-xs font-semibold text-foreground/70">
+                  WhatsApp Default Greeting Message
+                </label>
+                <input
+                  value={settings.contact.whatsappMessage ?? ""}
+                  onChange={(e) =>
+                    setSettings({
+                      ...settings,
+                      contact: { ...settings.contact, whatsappMessage: e.target.value },
+                    })
+                  }
+                  placeholder="Hello Mahera Fashion! I would like to inquire about your collection."
                   className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                 />
               </div>
