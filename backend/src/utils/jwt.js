@@ -14,28 +14,37 @@ export const signRefreshToken = (user) =>
 export const verifyAccessToken = (token) => jwt.verify(token, env.jwt.accessSecret);
 export const verifyRefreshToken = (token) => jwt.verify(token, env.jwt.refreshSecret);
 
-const cookieBase = () => ({
-  httpOnly: true,
-  secure: env.isProd,
-  sameSite: env.isProd ? "none" : "lax",
-  path: "/",
-});
+const cookieBase = (res) => {
+  const isHttps =
+    env.isProd ||
+    Boolean(res?.req?.secure) ||
+    res?.req?.headers?.["x-forwarded-proto"] === "https";
+
+  return {
+    httpOnly: true,
+    secure: isHttps,
+    sameSite: isHttps ? "none" : "lax",
+    path: "/",
+  };
+};
 
 export const setAuthCookies = (res, user) => {
   const accessToken = signAccessToken(user);
   const refreshToken = signRefreshToken(user);
+  const base = cookieBase(res);
 
   res.cookie("accessToken", accessToken, {
-    ...cookieBase(),
-    maxAge: 24 * 60 * 60 * 1000, // 1 day cookie; JWT expires per config, auto-refreshed by middleware
+    ...base,
+    maxAge: 24 * 60 * 60 * 1000, // 1 day cookie; JWT auto-refreshed by middleware
   });
   res.cookie("refreshToken", refreshToken, {
-    ...cookieBase(),
+    ...base,
     maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
   });
 };
 
 export const clearAuthCookies = (res) => {
-  res.clearCookie("accessToken", cookieBase());
-  res.clearCookie("refreshToken", cookieBase());
+  const base = cookieBase(res);
+  res.clearCookie("accessToken", base);
+  res.clearCookie("refreshToken", base);
 };
