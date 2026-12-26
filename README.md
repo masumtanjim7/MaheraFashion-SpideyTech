@@ -7,10 +7,10 @@
 
   A modern lucid-glass storefront, customer portal, and full-control administration system powered by **Next.js 16, React 19, TypeScript, Node.js, Express 5, MongoDB, Cloudinary, and Nodemailer**.
 
-  **Live Storefront:** [maherafashion.com](https://maherafashion.com) · **API Server:** [mahera-fashion-spideytech.vercel.app](https://mahera-fashion-spideytech.vercel.app)
+  **Live Storefront:** [maherafashion.com](https://maherafashion.com)
 
   **Developed & Managed by Md. Masum Billah**  
-  **Lead Engineer — SpideyTech**
+  **Lead Engineer - SpideyTech**
 </div>
 
 ---
