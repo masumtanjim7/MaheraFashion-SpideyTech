@@ -49,11 +49,11 @@ export default function CartPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3 sm:mb-8 sm:gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-500">Shopping Bag</p>
-          <h1 className="mt-1 font-serif text-4xl font-semibold text-brand-700">
+          <h1 className="mt-1 font-serif text-3xl font-semibold text-brand-700 sm:text-4xl">
             Your Cart ({totalItems})
           </h1>
         </div>
@@ -95,11 +95,11 @@ export default function CartPage() {
           {items.map((item) => (
             <div
               key={item.key}
-              className="glass-card flex gap-4 rounded-2xl p-3.5 sm:p-4"
+              className="glass-card flex gap-3 rounded-2xl p-3 sm:gap-4 sm:p-4"
             >
               <Link
                 href={`/products/${item.slug}`}
-                className="relative h-28 w-22 shrink-0 overflow-hidden rounded-xl bg-brand-100"
+                className="relative h-24 w-19 shrink-0 overflow-hidden rounded-xl bg-brand-100 sm:h-28 sm:w-22"
               >
                 {item.image && (
                   <Image src={item.image} alt={item.name} fill sizes="90px" className="object-cover" />
@@ -172,7 +172,7 @@ export default function CartPage() {
               <button
                 type="button"
                 onClick={() => setZone("dhaka")}
-                className={`rounded-xl border px-3 py-2 font-semibold transition ${
+                className={`rounded-xl border px-2 py-2 text-[11px] font-semibold transition sm:px-3 sm:text-xs ${
                   zone === "dhaka"
                     ? "border-brand-700 bg-brand-50 text-brand-700"
                     : "border-brand-200 text-foreground/70"
@@ -183,7 +183,7 @@ export default function CartPage() {
               <button
                 type="button"
                 onClick={() => setZone("outside")}
-                className={`rounded-xl border px-3 py-2 font-semibold transition ${
+                className={`rounded-xl border px-2 py-2 text-[11px] font-semibold transition sm:px-3 sm:text-xs ${
                   zone === "outside"
                     ? "border-brand-700 bg-brand-50 text-brand-700"
                     : "border-brand-200 text-foreground/70"

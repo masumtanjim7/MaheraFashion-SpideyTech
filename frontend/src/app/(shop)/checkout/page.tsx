@@ -285,9 +285,9 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-10">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-        <h1 className="font-serif text-4xl font-semibold text-brand-700">Checkout</h1>
+        <h1 className="font-serif text-3xl font-semibold text-brand-700 sm:text-4xl">Checkout</h1>
         {!user && (
           <p className="text-xs text-foreground/70">
             Already have an account?{" "}
@@ -402,7 +402,7 @@ export default function CheckoutPage() {
                     key={m.id}
                     type="button"
                     onClick={() => setForm({ ...form, paymentMethod: m.id as "cod" | "bkash" | "nagad" })}
-                    className={`rounded-xl border px-3 py-2.5 text-xs font-semibold transition ${
+                    className={`rounded-xl border px-2 py-2.5 text-[11px] font-semibold leading-tight transition sm:px-3 sm:text-xs ${
                       form.paymentMethod === m.id
                         ? "border-brand-700 bg-brand-700 text-white shadow-sm"
                         : "border-white/80 bg-white/75 text-foreground/75 hover:bg-white"
@@ -434,12 +434,12 @@ export default function CheckoutPage() {
                     </p>
                     <p className="text-xs text-foreground/70">{activeNote}</p>
                   </div>
-                  <div className="flex items-center gap-2 rounded-xl bg-white px-3 py-1.5 shadow-xs">
+                  <div className="flex w-full items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 shadow-xs sm:w-auto sm:justify-start sm:py-1.5">
                     <span className="font-mono text-sm font-bold text-brand-700">{activeNumber}</span>
                     <button
                       type="button"
                       onClick={copyNumber}
-                      className="rounded-lg bg-brand-700 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-brand-600"
+                      className="shrink-0 rounded-lg bg-brand-700 px-3 py-1 text-[11px] font-semibold text-white hover:bg-brand-600 sm:px-2.5 sm:text-[10px]"
                     >
                       {copied ? "Copied!" : "Copy"}
                     </button>

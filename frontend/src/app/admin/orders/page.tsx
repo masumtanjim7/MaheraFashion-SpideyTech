@@ -102,7 +102,7 @@ export default function AdminOrdersPage() {
     <div className="space-y-5">
       {toast && (
         <div
-          className={`fixed bottom-5 right-5 z-50 rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg ${
+          className={`fixed inset-x-4 bottom-24 z-50 rounded-xl px-4 py-3 text-center text-sm font-medium text-white shadow-lg sm:inset-x-auto sm:right-5 sm:text-left lg:bottom-5 ${
             toast.type === "ok" ? "bg-emerald-600" : "bg-red-600"
           }`}
         >
@@ -154,19 +154,19 @@ export default function AdminOrdersPage() {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full items-center gap-2 sm:w-auto">
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search order #, name, phone..."
-            className="w-full max-w-[230px] rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
+            className="min-w-0 flex-1 rounded-xl border border-brand-200 bg-white px-3.5 py-2 text-sm outline-none focus:border-brand-600 sm:w-56 sm:flex-none"
           />
           {orders.length > 0 && (
             <button
               type="button"
               onClick={() => downloadCourierCsv(orders)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 px-3.5 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-100"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50 px-3 py-2 text-xs font-semibold text-brand-700 hover:bg-brand-100 sm:px-3.5"
               title="Export visible orders for Steadfast / Pathao / Sundarban bulk upload"
             >
               <DownloadIcon width={14} height={14} />
@@ -233,53 +233,56 @@ export default function AdminOrdersPage() {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
-                    <div className="mr-1 text-right">
+                  <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+                    <div className="flex items-center justify-between border-t border-brand-50 pt-2 sm:mr-1 sm:block sm:border-0 sm:pt-0 sm:text-right">
+                      <p className="text-[11px] text-foreground/50 sm:hidden">{o.items.length} item(s)</p>
                       <p className="text-sm font-bold text-brand-700">{formatPrice(o.total)}</p>
-                      <p className="text-[11px] text-foreground/50">{o.items.length} item(s)</p>
+                      <p className="hidden text-[11px] text-foreground/50 sm:block">{o.items.length} item(s)</p>
                     </div>
 
-                    <select
-                      aria-label="Order status"
-                      value={o.orderStatus}
-                      onChange={(e) => handleStatusChange(o._id, { orderStatus: e.target.value as OrderStatus })}
-                      className="rounded-lg border border-brand-200 bg-white px-2.5 py-1.5 text-xs font-semibold capitalize outline-none focus:border-brand-600"
-                    >
-                      {ORDER_STATUSES.map((s) => (
-                        <option key={s} value={s}>
-                          Order: {s}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="grid grid-cols-2 gap-2 sm:contents">
+                      <select
+                        aria-label="Order status"
+                        value={o.orderStatus}
+                        onChange={(e) => handleStatusChange(o._id, { orderStatus: e.target.value as OrderStatus })}
+                        className="w-full rounded-lg border border-brand-200 bg-white px-2.5 py-1.5 text-xs font-semibold capitalize outline-none focus:border-brand-600 sm:w-auto"
+                      >
+                        {ORDER_STATUSES.map((s) => (
+                          <option key={s} value={s}>
+                            Order: {s}
+                          </option>
+                        ))}
+                      </select>
 
-                    <select
-                      aria-label="Payment status"
-                      value={o.paymentStatus}
-                      onChange={(e) => handleStatusChange(o._id, { paymentStatus: e.target.value as PaymentStatus })}
-                      className="rounded-lg border border-brand-200 bg-white px-2.5 py-1.5 text-xs font-semibold capitalize outline-none focus:border-brand-600"
-                    >
-                      {PAYMENT_STATUSES.map((s) => (
-                        <option key={s} value={s}>
-                          Pay: {s}
-                        </option>
-                      ))}
-                    </select>
+                      <select
+                        aria-label="Payment status"
+                        value={o.paymentStatus}
+                        onChange={(e) => handleStatusChange(o._id, { paymentStatus: e.target.value as PaymentStatus })}
+                        className="w-full rounded-lg border border-brand-200 bg-white px-2.5 py-1.5 text-xs font-semibold capitalize outline-none focus:border-brand-600 sm:w-auto"
+                      >
+                        {PAYMENT_STATUSES.map((s) => (
+                          <option key={s} value={s}>
+                            Pay: {s}
+                          </option>
+                        ))}
+                      </select>
 
-                    <Link
-                      href={`/admin/orders/${o._id}/invoice`}
-                      className="inline-flex items-center gap-1 rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-600"
-                      title="Print A4 Invoice or 4x6 Courier Parcel Label"
-                    >
-                      <PrinterIcon width={13} height={13} />
-                      Invoice
-                    </Link>
+                      <Link
+                        href={`/admin/orders/${o._id}/invoice`}
+                        className="inline-flex items-center justify-center gap-1 rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-600"
+                        title="Print A4 Invoice or 4x6 Courier Parcel Label"
+                      >
+                        <PrinterIcon width={13} height={13} />
+                        Invoice
+                      </Link>
 
-                    <button
-                      onClick={() => setExpanded(isOpen ? null : o._id)}
-                      className="rounded-lg border border-brand-200 px-3 py-1.5 text-xs font-semibold text-brand-700 hover:bg-brand-50"
-                    >
-                      {isOpen ? "Hide" : hasProof ? "Check Proof" : "Details"}
-                    </button>
+                      <button
+                        onClick={() => setExpanded(isOpen ? null : o._id)}
+                        className="rounded-lg border border-brand-200 px-3 py-1.5 text-center text-xs font-semibold text-brand-700 hover:bg-brand-50"
+                      >
+                        {isOpen ? "Hide" : hasProof ? "Check Proof" : "Details"}
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -458,7 +461,7 @@ export default function AdminOrdersPage() {
                             {o.shippingAddress.addressLine}, {o.shippingAddress.area}, {o.shippingAddress.district},{" "}
                             {o.shippingAddress.division}
                           </p>
-                          <div className="mt-2 flex justify-between border-t border-brand-50 pt-2">
+                          <div className="mt-2 flex flex-wrap justify-between gap-x-3 gap-y-1 border-t border-brand-50 pt-2">
                             <span>Subtotal: {formatPrice(o.subtotal)}</span>
                             <span>Shipping: {formatPrice(o.shippingFee)}</span>
                             <span className="font-bold text-brand-700">Total: {formatPrice(o.total)}</span>

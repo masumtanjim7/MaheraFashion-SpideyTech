@@ -79,10 +79,10 @@ export default function AdminDashboardPage() {
           <Link
             key={c.label}
             href={c.href}
-            className="glass-card rounded-2xl p-4 sm:p-5 active:scale-[0.98]"
+            className="glass-card min-w-0 rounded-2xl p-3.5 sm:p-5 active:scale-[0.98]"
           >
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-foreground/55">{c.label}</p>
-            <p className="mt-1.5 font-serif text-2xl font-semibold text-brand-700 sm:text-3xl">{c.value}</p>
+            <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-foreground/55 sm:text-[11px]">{c.label}</p>
+            <p className="mt-1 truncate font-serif text-xl font-semibold text-brand-700 sm:mt-1.5 sm:text-3xl">{c.value}</p>
             <p className="mt-1 line-clamp-1 text-[11px] text-foreground/60 sm:text-xs">{c.sub}</p>
           </Link>
         ))}

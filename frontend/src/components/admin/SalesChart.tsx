@@ -51,48 +51,51 @@ export default function SalesChart({
       </div>
 
       {/* Period Summary Pills */}
-      <div className="mt-4 grid grid-cols-3 gap-3">
-        <div className="rounded-xl bg-brand-50/70 p-3">
-          <p className="text-[11px] text-foreground/60">Period Revenue</p>
-          <p className="mt-0.5 font-serif text-xl font-semibold text-brand-700 sm:text-2xl">
+      <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="min-w-0 rounded-xl bg-brand-50/70 p-2.5 sm:p-3">
+          <p className="truncate text-[10px] text-foreground/60 sm:text-[11px]">Period Revenue</p>
+          <p className="mt-0.5 truncate font-serif text-base font-semibold text-brand-700 sm:text-2xl">
             {formatPrice(periodRevenue)}
           </p>
         </div>
-        <div className="rounded-xl bg-brand-50/70 p-3">
-          <p className="text-[11px] text-foreground/60">Orders</p>
-          <p className="mt-0.5 font-serif text-xl font-semibold text-brand-700 sm:text-2xl">{periodOrders}</p>
+        <div className="min-w-0 rounded-xl bg-brand-50/70 p-2.5 sm:p-3">
+          <p className="truncate text-[10px] text-foreground/60 sm:text-[11px]">Orders</p>
+          <p className="mt-0.5 truncate font-serif text-base font-semibold text-brand-700 sm:text-2xl">{periodOrders}</p>
         </div>
-        <div className="rounded-xl bg-brand-50/70 p-3">
-          <p className="text-[11px] text-foreground/60">Avg. Order Value</p>
-          <p className="mt-0.5 font-serif text-xl font-semibold text-brand-700 sm:text-2xl">
+        <div className="min-w-0 rounded-xl bg-brand-50/70 p-2.5 sm:p-3">
+          <p className="truncate text-[10px] text-foreground/60 sm:text-[11px]">Avg. Order</p>
+          <p className="mt-0.5 truncate font-serif text-base font-semibold text-brand-700 sm:text-2xl">
             {formatPrice(avgOrderValue)}
           </p>
         </div>
       </div>
 
-      {/* Active Hover Readout */}
-      <div className="mt-4 flex h-7 items-center justify-between text-xs">
+      {/* Active Hover / Tap Readout */}
+      <div className="mt-4 flex min-h-7 flex-wrap items-center justify-between gap-2 text-xs">
         {hovered ? (
           <p className="font-medium text-brand-700">
             <b>{hovered.label}</b> — Revenue: <b>{formatPrice(hovered.revenue)}</b> · {hovered.orders} order(s)
           </p>
         ) : (
-          <p className="text-foreground/50">Hover over any bar to inspect daily sales</p>
+          <p className="text-foreground/50">Tap or hover any bar to inspect daily sales</p>
         )}
         <span className="text-[11px] text-foreground/45">Peak: {formatPrice(maxRev)}</span>
       </div>
 
       {/* Responsive Bar Chart */}
-      <div className="mt-2 flex h-48 items-end gap-1 border-b border-brand-100 pb-2 pt-4 sm:gap-2">
+      <div className="mt-2 flex h-44 items-end gap-1 border-b border-brand-100 pb-2 pt-4 sm:h-48 sm:gap-2">
         {data.map((pt) => {
           const pct = pt.revenue > 0 ? Math.max(6, Math.round((pt.revenue / maxRev) * 100)) : 2;
           const isHov = hovered?.date === pt.date;
           return (
-            <div
+            <button
               key={pt.date}
+              type="button"
+              onClick={() => setHovered(pt)}
               onMouseEnter={() => setHovered(pt)}
               onMouseLeave={() => setHovered(null)}
-              className="group flex h-full flex-1 flex-col items-center justify-end"
+              aria-label={`${pt.label}: ${formatPrice(pt.revenue)}, ${pt.orders} orders`}
+              className="group flex h-full flex-1 flex-col items-center justify-end focus:outline-none"
             >
               <div
                 style={{ height: `${pct}%` }}
@@ -104,7 +107,7 @@ export default function SalesChart({
                     : "bg-gradient-to-t from-brand-700 to-brand-500"
                 }`}
               />
-            </div>
+            </button>
           );
         })}
       </div>

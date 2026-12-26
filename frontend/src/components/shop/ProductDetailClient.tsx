@@ -115,11 +115,11 @@ export default function ProductDetailClient({ product }: { product: Product }) {
         </div>
 
         {/* Price */}
-        <div className="flex items-baseline gap-3 border-y border-brand-100 py-4">
-          <span className="font-serif text-4xl font-semibold text-brand-700">{formatPrice(unitPrice)}</span>
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5 border-y border-brand-100 py-4">
+          <span className="font-serif text-3xl font-semibold text-brand-700 sm:text-4xl">{formatPrice(unitPrice)}</span>
           {off > 0 && (
             <>
-              <span className="text-lg text-foreground/40 line-through">{formatPrice(product.price)}</span>
+              <span className="text-base text-foreground/40 line-through sm:text-lg">{formatPrice(product.price)}</span>
               <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
                 Save {formatPrice(product.price - unitPrice)}
               </span>
@@ -217,21 +217,21 @@ export default function ProductDetailClient({ product }: { product: Product }) {
         {/* Quantity + Buttons */}
         <div className="space-y-3 pt-2">
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-            <div className="flex items-center rounded-full border border-brand-200 bg-white">
+            <div className="flex shrink-0 items-center rounded-full border border-brand-200 bg-white">
               <button
                 type="button"
                 disabled={qty <= 1}
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
-                className="px-4 py-2.5 text-sm font-bold text-brand-700 disabled:opacity-40"
+                className="px-3.5 py-2.5 text-sm font-bold text-brand-700 disabled:opacity-40 sm:px-4"
               >
                 −
               </button>
-              <span className="w-8 text-center text-sm font-semibold">{qty}</span>
+              <span className="w-7 text-center text-sm font-semibold sm:w-8">{qty}</span>
               <button
                 type="button"
                 disabled={outOfStock || qty >= product.stock}
                 onClick={() => setQty((q) => Math.min(product.stock, q + 1))}
-                className="px-4 py-2.5 text-sm font-bold text-brand-700 disabled:opacity-40"
+                className="px-3.5 py-2.5 text-sm font-bold text-brand-700 disabled:opacity-40 sm:px-4"
               >
                 +
               </button>
@@ -241,7 +241,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
               type="button"
               disabled={outOfStock}
               onClick={handleAddToCart}
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-brand-700 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-700/20 transition hover:bg-brand-600 active:scale-[0.98] disabled:opacity-40"
+              className="flex min-w-[140px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-brand-700 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-700/20 transition hover:bg-brand-600 active:scale-[0.98] disabled:opacity-40 sm:px-6"
             >
               {added ? (
                 <>
@@ -312,7 +312,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className="glass-nav w-full max-w-lg rounded-3xl p-6 shadow-2xl"
+          className="glass-nav max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-3xl p-5 shadow-2xl sm:p-6"
         >
           <div className="flex items-start justify-between gap-3 border-b border-brand-100 pb-3">
             <div>

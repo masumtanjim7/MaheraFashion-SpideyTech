@@ -48,11 +48,11 @@ export default function WishlistPage() {
   const visibleProducts = products.filter((p) => ids.includes(p._id));
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-600">Saved Items</p>
-          <h1 className="mt-1 font-serif text-4xl font-semibold text-brand-700">
+          <h1 className="mt-1 font-serif text-3xl font-semibold text-brand-700 sm:text-4xl">
             My Wishlist ({visibleProducts.length})
           </h1>
           {!user && visibleProducts.length > 0 && (
@@ -73,7 +73,7 @@ export default function WishlistPage() {
           ))}
         </div>
       ) : visibleProducts.length > 0 ? (
-        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-8 lg:grid-cols-4">
           {visibleProducts.map((p) => (
             <ProductCard key={p._id} product={p} />
           ))}

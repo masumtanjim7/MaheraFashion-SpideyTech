@@ -139,27 +139,27 @@ function InvoiceContent() {
 
       {/* ================= MODE 1: A4 CUSTOMER INVOICE ================= */}
       {mode === "invoice" && (
-        <div className="print-sheet mx-auto max-w-3xl rounded-2xl border border-brand-100 bg-white p-8 text-sm text-foreground shadow-sm sm:p-10">
+        <div className="print-sheet mx-auto max-w-3xl rounded-2xl border border-brand-100 bg-white p-5 text-sm text-foreground shadow-sm sm:p-10">
           {/* Header */}
           <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-brand-700 pb-6">
-            <div className="flex items-center gap-3.5">
+            <div className="flex items-center gap-3">
               <Image
                 src="/brandlogo.jpg"
                 alt={storeName}
                 width={56}
                 height={56}
-                className="rounded-full border border-brand-200"
+                className="h-12 w-12 shrink-0 rounded-full border border-brand-200 sm:h-14 sm:w-14"
               />
-              <div>
-                <h1 className="font-serif text-3xl font-semibold text-brand-700">{storeName}</h1>
+              <div className="min-w-0">
+                <h1 className="font-serif text-2xl font-semibold text-brand-700 sm:text-3xl">{storeName}</h1>
                 <p className="text-xs text-foreground/65">{storeAddress}</p>
-                <p className="text-xs text-foreground/65">
+                <p className="break-all text-xs text-foreground/65">
                   {storePhone} · {storeEmail}
                 </p>
               </div>
             </div>
 
-            <div className="text-right">
+            <div className="sm:text-right">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Invoice</p>
               <p className="mt-1 font-mono text-lg font-bold text-brand-700">{order.orderNumber}</p>
               <p className="text-xs text-foreground/60">Date: {orderDate}</p>
@@ -211,37 +211,39 @@ function InvoiceContent() {
           </div>
 
           {/* Items Table */}
-          <table className="mt-8 w-full border-collapse text-left text-xs sm:text-sm">
-            <thead>
-              <tr className="border-y border-brand-200 bg-brand-50/70 text-[11px] uppercase tracking-wider text-brand-700">
-                <th className="px-3 py-2.5">#</th>
-                <th className="px-3 py-2.5">Item</th>
-                <th className="px-3 py-2.5 text-center">Qty</th>
-                <th className="px-3 py-2.5 text-right">Unit Price</th>
-                <th className="px-3 py-2.5 text-right">Total</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-brand-100">
-              {order.items.map((it, idx) => (
-                <tr key={idx}>
-                  <td className="px-3 py-3 text-foreground/60">{idx + 1}</td>
-                  <td className="px-3 py-3">
-                    <p className="font-medium text-foreground">{it.name}</p>
-                    {(it.size || it.color) && (
-                      <p className="text-[11px] text-foreground/60">
-                        {[it.size && `Size: ${it.size}`, it.color && `Color: ${it.color}`].filter(Boolean).join(" · ")}
-                      </p>
-                    )}
-                  </td>
-                  <td className="px-3 py-3 text-center font-medium">{it.quantity}</td>
-                  <td className="px-3 py-3 text-right">{formatPrice(it.price)}</td>
-                  <td className="px-3 py-3 text-right font-semibold text-brand-700">
-                    {formatPrice(it.price * it.quantity)}
-                  </td>
+          <div className="mt-6 overflow-x-auto sm:mt-8">
+            <table className="w-full min-w-[460px] border-collapse text-left text-xs sm:text-sm">
+              <thead>
+                <tr className="border-y border-brand-200 bg-brand-50/70 text-[11px] uppercase tracking-wider text-brand-700">
+                  <th className="px-3 py-2.5">#</th>
+                  <th className="px-3 py-2.5">Item</th>
+                  <th className="px-3 py-2.5 text-center">Qty</th>
+                  <th className="px-3 py-2.5 text-right">Unit Price</th>
+                  <th className="px-3 py-2.5 text-right">Total</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-brand-100">
+                {order.items.map((it, idx) => (
+                  <tr key={idx}>
+                    <td className="px-3 py-3 text-foreground/60">{idx + 1}</td>
+                    <td className="px-3 py-3">
+                      <p className="font-medium text-foreground">{it.name}</p>
+                      {(it.size || it.color) && (
+                        <p className="text-[11px] text-foreground/60">
+                          {[it.size && `Size: ${it.size}`, it.color && `Color: ${it.color}`].filter(Boolean).join(" · ")}
+                        </p>
+                      )}
+                    </td>
+                    <td className="px-3 py-3 text-center font-medium">{it.quantity}</td>
+                    <td className="px-3 py-3 text-right">{formatPrice(it.price)}</td>
+                    <td className="px-3 py-3 text-right font-semibold text-brand-700">
+                      {formatPrice(it.price * it.quantity)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           {/* Totals */}
           <div className="mt-6 flex justify-end">

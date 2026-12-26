@@ -34,8 +34,8 @@ const columns = [
 
 export default function Footer() {
   return (
-    <footer className="glass-dark mt-16 border-x-0 border-b-0 text-brand-100 pb-24 md:pb-0">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_repeat(3,1fr)] md:py-14">
+    <footer className="glass-dark mt-14 border-x-0 border-b-0 text-brand-100 pb-28 sm:mt-16 md:pb-0">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-12 md:grid-cols-[1.4fr_repeat(3,1fr)] md:py-14">
         <div>
           <div className="flex items-center gap-3">
             <Image src="/brandlogo.jpg" alt="Mahera Fashion" width={48} height={48} className="rounded-full ring-2 ring-gold-300/40" />
@@ -48,7 +48,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-6 md:contents">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 md:contents">
           {columns.map((col) => (
             <div key={col.title}>
               <h4 className="font-serif text-lg font-semibold text-gold-300">{col.title}</h4>

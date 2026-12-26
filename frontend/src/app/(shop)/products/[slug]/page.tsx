@@ -100,25 +100,25 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-16 px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-7xl space-y-12 px-4 py-6 sm:space-y-16 sm:px-6 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
-      <nav className="flex items-center gap-2 text-xs text-foreground/60">
-        <Link href="/" className="hover:text-brand-600">Home</Link>
-        <span>/</span>
-        <Link href="/products" className="hover:text-brand-600">Products</Link>
+      <nav className="flex min-w-0 items-center gap-1.5 overflow-hidden text-xs text-foreground/60 sm:gap-2">
+        <Link href="/" className="shrink-0 hover:text-brand-600">Home</Link>
+        <span className="shrink-0">/</span>
+        <Link href="/products" className="shrink-0 hover:text-brand-600">Products</Link>
         {product.category && (
           <>
-            <span>/</span>
-            <Link href={`/products?category=${product.category.slug}`} className="hover:text-brand-600">
+            <span className="shrink-0">/</span>
+            <Link href={`/products?category=${product.category.slug}`} className="shrink-0 hover:text-brand-600">
               {product.category.name}
             </Link>
           </>
         )}
-        <span>/</span>
-        <span className="truncate text-brand-700">{product.name}</span>
+        <span className="shrink-0">/</span>
+        <span className="min-w-0 truncate text-brand-700">{product.name}</span>
       </nav>
 
       <ProductDetailClient product={product} />
@@ -130,7 +130,7 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
             title="Related Products"
             href={product.category ? `/products?category=${product.category.slug}` : "/products"}
           />
-          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-8 lg:grid-cols-4">
             {related.map((p) => (
               <ProductCard key={p._id} product={p} />
             ))}

@@ -117,7 +117,7 @@ export default function ForgotPasswordPage() {
               value={otp}
               onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
               placeholder="000000"
-              className="w-full rounded-xl border border-white/80 bg-white/80 py-2.5 text-center font-mono text-xl font-bold tracking-[0.4em] text-brand-700 outline-none focus:border-brand-600 focus:bg-white"
+              className="w-full rounded-xl border border-white/80 bg-white/80 py-2.5 pl-[0.3em] text-center font-mono text-lg font-bold tracking-[0.3em] text-brand-700 outline-none focus:border-brand-600 focus:bg-white sm:pl-[0.4em] sm:text-xl sm:tracking-[0.4em]"
             />
           </div>
           <div>

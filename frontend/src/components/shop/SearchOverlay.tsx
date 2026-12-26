@@ -145,9 +145,9 @@ export default function SearchTrigger() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Search products"
-        className="glass-pill flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-brand-700/85 transition hover:bg-white active:scale-95 md:px-3.5 md:py-2"
+        className="glass-pill flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium text-brand-700/85 transition hover:bg-white active:scale-95 sm:px-3.5 sm:py-2"
       >
-        <SearchIcon width={17} height={17} />
+        <SearchIcon width={16} height={16} />
         <span>Search</span>
         <kbd className="hidden rounded bg-brand-100/80 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-brand-700/70 lg:inline">
           Ctrl K

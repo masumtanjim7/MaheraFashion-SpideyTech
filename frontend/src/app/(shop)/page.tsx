@@ -13,7 +13,7 @@ export default function HomePage() {
         <Hero />
       </Suspense>
 
-      <div className="mx-auto max-w-7xl space-y-20 px-4 pt-16 sm:px-6">
+      <div className="mx-auto max-w-7xl space-y-12 px-4 pt-10 sm:space-y-20 sm:px-6 sm:pt-16">
         <section>
           <SectionHeading eyebrow="Browse" title="Shop by Category" href="/products" />
           <Suspense fallback={<CategoryGridSkeleton />}>

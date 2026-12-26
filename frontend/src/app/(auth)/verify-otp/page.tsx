@@ -103,7 +103,7 @@ function VerifyOtpForm() {
           value={otp}
           onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
           placeholder="000000"
-          className="w-full rounded-2xl border border-white/80 bg-white/85 py-3.5 text-center font-mono text-2xl font-bold tracking-[0.5em] text-brand-700 outline-none focus:border-brand-600 focus:bg-white"
+          className="w-full rounded-2xl border border-white/80 bg-white/85 py-3.5 pl-[0.35em] text-center font-mono text-xl font-bold tracking-[0.35em] text-brand-700 outline-none focus:border-brand-600 focus:bg-white sm:pl-[0.5em] sm:text-2xl sm:tracking-[0.5em]"
         />
 
         <button

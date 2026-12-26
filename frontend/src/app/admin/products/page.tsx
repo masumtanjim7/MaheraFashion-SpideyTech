@@ -192,7 +192,7 @@ export default function AdminProductsPage() {
     <div className="space-y-5">
       {toast && (
         <div
-          className={`fixed bottom-5 right-5 z-50 rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg ${
+          className={`fixed inset-x-4 bottom-24 z-50 rounded-xl px-4 py-3 text-center text-sm font-medium text-white shadow-lg sm:inset-x-auto sm:right-5 sm:text-left lg:bottom-5 ${
             toast.type === "ok" ? "bg-emerald-600" : "bg-red-600"
           }`}
         >
@@ -201,19 +201,19 @@ export default function AdminProductsPage() {
       )}
 
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-100 bg-white p-4">
-        <div className="flex flex-1 flex-wrap items-center gap-3">
+      <div className="flex flex-col gap-3 rounded-2xl border border-brand-100 bg-white p-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-4">
+        <div className="flex flex-1 flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search product name, SKU..."
-            className="w-full max-w-xs rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
+            className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600 sm:max-w-xs"
           />
           <select
             value={catFilter}
             onChange={(e) => setCatFilter(e.target.value)}
-            className="rounded-xl border border-brand-200 bg-white px-3.5 py-2 text-sm outline-none focus:border-brand-600"
+            className="w-full rounded-xl border border-brand-200 bg-white px-3.5 py-2 text-sm outline-none focus:border-brand-600 sm:w-auto"
           >
             <option value="">All Categories</option>
             {categories.map((c) => (
@@ -225,7 +225,7 @@ export default function AdminProductsPage() {
         </div>
         <button
           onClick={openAdd}
-          className="rounded-xl bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600"
+          className="w-full rounded-xl bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600 sm:w-auto"
         >
           + Add Product
         </button>
@@ -611,7 +611,7 @@ export default function AdminProductsPage() {
                   />
                 </div>
 
-                <div className="flex items-center gap-6 sm:col-span-2">
+                <div className="flex flex-wrap items-center gap-4 sm:col-span-2 sm:gap-6">
                   <label className="flex cursor-pointer items-center gap-2 text-sm">
                     <input
                       type="checkbox"

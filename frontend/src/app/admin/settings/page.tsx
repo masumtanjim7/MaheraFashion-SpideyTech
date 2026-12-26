@@ -94,7 +94,7 @@ export default function AdminSettingsPage() {
     <div className="space-y-5">
       {toast && (
         <div
-          className={`fixed bottom-5 right-5 z-50 rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg ${
+          className={`fixed inset-x-4 bottom-24 z-50 rounded-xl px-4 py-3 text-center text-sm font-medium text-white shadow-lg sm:inset-x-auto sm:right-5 sm:text-left lg:bottom-5 ${
             toast.type === "ok" ? "bg-emerald-600" : "bg-red-600"
           }`}
         >
@@ -122,7 +122,7 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* Active Section Form */}
-      <form onSubmit={saveSection} className="rounded-2xl border border-brand-100 bg-white p-6 space-y-5">
+      <form onSubmit={saveSection} className="space-y-5 rounded-2xl border border-brand-100 bg-white p-4 sm:p-6">
         {tab === "brand" && (
           <div className="space-y-4">
             <h2 className="font-serif text-2xl font-semibold text-brand-700">Brand & Announcement Bar</h2>

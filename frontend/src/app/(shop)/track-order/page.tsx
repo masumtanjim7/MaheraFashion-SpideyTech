@@ -105,15 +105,15 @@ function TrackOrderContent() {
       )}
 
       {order && (
-        <div className="glass-surface space-y-6 rounded-3xl p-6 sm:p-8">
+        <div className="glass-surface space-y-6 rounded-3xl p-5 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-brand-100 pb-4">
-            <div>
+            <div className="min-w-0">
               <p className="text-xs text-foreground/60">Order Number</p>
-              <p className="font-mono text-xl font-bold text-brand-700">{order.orderNumber}</p>
+              <p className="break-all font-mono text-lg font-bold text-brand-700 sm:text-xl">{order.orderNumber}</p>
             </div>
             <div className="text-right">
               <p className="text-xs text-foreground/60">Total Amount</p>
-              <p className="font-serif text-2xl font-semibold text-brand-700">{formatPrice(order.total)}</p>
+              <p className="font-serif text-xl font-semibold text-brand-700 sm:text-2xl">{formatPrice(order.total)}</p>
             </div>
           </div>
 
@@ -124,29 +124,69 @@ function TrackOrderContent() {
               <p className="text-base font-semibold text-red-700">This order has been cancelled</p>
             </div>
           ) : (
-            <div className="grid grid-cols-5 gap-2">
-              {STEPS.map((step, i) => {
-                const done = i <= currentIdx;
-                const active = i === currentIdx;
-                return (
-                  <div key={step.key} className="flex flex-col items-center text-center">
-                    <div
-                      className={`grid h-9 w-9 place-items-center rounded-full text-xs font-bold transition ${
-                        done
-                          ? "bg-brand-700 text-white shadow-md shadow-brand-700/25"
-                          : "bg-brand-100 text-brand-700/45"
-                      } ${active ? "ring-4 ring-gold-300" : ""}`}
-                    >
-                      {done ? <CheckIcon width={15} height={15} /> : i + 1}
+            <>
+              {/* Vertical App Timeline on Mobile (< sm) */}
+              <div className="space-y-3 sm:hidden">
+                {STEPS.map((step, i) => {
+                  const done = i <= currentIdx;
+                  const active = i === currentIdx;
+                  const isLast = i === STEPS.length - 1;
+                  return (
+                    <div key={step.key} className="flex items-start gap-3">
+                      <div className="flex flex-col items-center">
+                        <div
+                          className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-bold transition ${
+                            done
+                              ? "bg-brand-700 text-white shadow-sm shadow-brand-700/25"
+                              : "bg-brand-100 text-brand-700/45"
+                          } ${active ? "ring-4 ring-gold-300" : ""}`}
+                        >
+                          {done ? <CheckIcon width={14} height={14} /> : i + 1}
+                        </div>
+                        {!isLast && (
+                          <div
+                            className={`mt-1 h-5 w-0.5 rounded-full ${
+                              i < currentIdx ? "bg-brand-700" : "bg-brand-200/80"
+                            }`}
+                          />
+                        )}
+                      </div>
+                      <div className="pt-1">
+                        <p className={`text-xs font-semibold ${done ? "text-brand-700" : "text-foreground/45"}`}>
+                          {step.label}
+                        </p>
+                        <p className="text-[11px] text-foreground/55">{step.desc}</p>
+                      </div>
                     </div>
-                    <p className={`mt-2 text-[11px] font-semibold ${done ? "text-brand-700" : "text-foreground/45"}`}>
-                      {step.label}
-                    </p>
-                    <p className="hidden text-[10px] text-foreground/50 sm:block">{step.desc}</p>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
+
+              {/* 5-Column Horizontal Stepper on Tablet & Desktop (sm+) */}
+              <div className="hidden grid-cols-5 gap-2 sm:grid">
+                {STEPS.map((step, i) => {
+                  const done = i <= currentIdx;
+                  const active = i === currentIdx;
+                  return (
+                    <div key={step.key} className="flex flex-col items-center text-center">
+                      <div
+                        className={`grid h-9 w-9 place-items-center rounded-full text-xs font-bold transition ${
+                          done
+                            ? "bg-brand-700 text-white shadow-md shadow-brand-700/25"
+                            : "bg-brand-100 text-brand-700/45"
+                        } ${active ? "ring-4 ring-gold-300" : ""}`}
+                      >
+                        {done ? <CheckIcon width={15} height={15} /> : i + 1}
+                      </div>
+                      <p className={`mt-2 text-[11px] font-semibold ${done ? "text-brand-700" : "text-foreground/45"}`}>
+                        {step.label}
+                      </p>
+                      <p className="text-[10px] text-foreground/50">{step.desc}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
           )}
 
           {/* Details */}

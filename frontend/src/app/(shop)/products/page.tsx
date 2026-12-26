@@ -86,7 +86,7 @@ async function CatalogContent({ searchParams }: { searchParams: Promise<SearchPa
       />
 
       {products.length > 0 ? (
-        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-8 lg:grid-cols-4">
           {products.map((p) => (
             <ProductCard key={p._id} product={p} />
           ))}
@@ -127,7 +127,7 @@ async function CatalogContent({ searchParams }: { searchParams: Promise<SearchPa
 
 export default function ProductsPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10">
       <Suspense fallback={<ProductGridSkeleton count={12} />}>
         <CatalogContent searchParams={searchParams} />
       </Suspense>

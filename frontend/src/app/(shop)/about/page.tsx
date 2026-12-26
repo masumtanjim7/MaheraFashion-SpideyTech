@@ -169,7 +169,7 @@ async function AboutContent() {
 
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Facebook Page Live View Card */}
-          <div className="glass-surface flex flex-col justify-between overflow-hidden rounded-3xl p-5 sm:p-6">
+          <div className="glass-surface flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl p-4 sm:p-6">
             <div>
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
@@ -214,7 +214,7 @@ async function AboutContent() {
           </div>
 
           {/* Instagram Account Showcase Card */}
-          <div className="glass-surface flex flex-col justify-between rounded-3xl p-5 sm:p-6">
+          <div className="glass-surface flex min-w-0 flex-col justify-between rounded-3xl p-4 sm:p-6">
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
@@ -260,17 +260,17 @@ async function AboutContent() {
                   behind-the-scenes looks at our newest sarees, kurtis, abayas, and bridal collections.
                 </p>
 
-                <div className="mt-5 grid grid-cols-3 gap-2.5">
+                <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-2.5">
                   {["Saree Reels", "New Arrivals", "Festive Lookbook"].map((tag) => (
                     <a
                       key={tag}
                       href={igUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="glass-card flex aspect-square flex-col items-center justify-center rounded-2xl p-3 text-center text-xs font-semibold text-brand-700 hover:text-brand-600"
+                      className="glass-card flex aspect-square flex-col items-center justify-center rounded-2xl p-2 text-center text-[11px] font-semibold leading-tight text-brand-700 hover:text-brand-600 sm:p-3 sm:text-xs"
                     >
-                      <CameraIcon width={20} height={20} className="text-gold-600" />
-                      <span className="mt-2">{tag}</span>
+                      <CameraIcon width={18} height={18} className="text-gold-600 sm:h-5 sm:w-5" />
+                      <span className="mt-1.5 sm:mt-2">{tag}</span>
                     </a>
                   ))}
                 </div>

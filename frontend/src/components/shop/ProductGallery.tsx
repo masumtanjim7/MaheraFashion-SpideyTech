@@ -53,7 +53,11 @@ export default function ProductGallery({ images, name, discountPercent = 0 }: Pr
     };
   }, [lightboxOpen, active, goTo]);
 
+  const isFinePointer = () =>
+    typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!hoverZoom) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
@@ -94,7 +98,9 @@ export default function ProductGallery({ images, name, discountPercent = 0 }: Pr
         {/* Main Image Frame with Desktop Hover Zoom + Mobile Swipe + Fullscreen Trigger */}
         <div className="glass-card relative aspect-[3/4] overflow-hidden rounded-3xl p-2">
           <div
-            onMouseEnter={() => setHoverZoom(true)}
+            onMouseEnter={() => {
+              if (isFinePointer()) setHoverZoom(true);
+            }}
             onMouseLeave={() => setHoverZoom(false)}
             onMouseMove={handleMouseMove}
             onTouchStart={handleTouchStart}
@@ -260,7 +266,7 @@ export default function ProductGallery({ images, name, discountPercent = 0 }: Pr
           {/* Zoomable & Pannable Stage */}
           <div
             className={`relative flex-1 overflow-hidden flex items-center justify-center ${
-              zoomScale > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"
+              zoomScale > 1 ? "touch-none cursor-grab active:cursor-grabbing" : "cursor-zoom-in"
             }`}
             onClick={(e) => {
               e.stopPropagation();
@@ -286,7 +292,7 @@ export default function ProductGallery({ images, name, discountPercent = 0 }: Pr
             }}
           >
             <div
-              className="relative h-[76vh] w-[90vw] max-w-2xl transition-transform duration-150 ease-out"
+              className="relative h-[70dvh] w-[92vw] max-w-2xl transition-transform duration-150 ease-out"
               style={{
                 transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomScale})`,
               }}

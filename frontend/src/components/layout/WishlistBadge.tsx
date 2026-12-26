@@ -15,11 +15,11 @@ export default function WishlistBadge() {
     <Link
       href="/wishlist"
       aria-label="Wishlist"
-      className="relative hidden h-10 w-10 items-center justify-center rounded-full transition hover:bg-white/70 md:inline-flex"
+      className="relative inline-flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-white/70 active:scale-95 md:h-10 md:w-10"
     >
-      <HeartIcon width={21} height={21} />
+      <HeartIcon width={20} height={20} />
       {isClient && count > 0 && (
-        <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white">
+        <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white md:right-1 md:top-1">
           {count > 99 ? "99+" : count}
         </span>
       )}

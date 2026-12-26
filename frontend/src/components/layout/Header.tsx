@@ -16,18 +16,18 @@ export default function Header() {
       </Suspense>
 
       <div className="glass-surface border-x-0 border-t-0">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:h-16 sm:gap-3 sm:px-6">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0">
+          <Link href="/" className="flex min-w-0 items-center gap-2 shrink-0 sm:gap-2.5">
             <Image
               src="/brandlogo.jpg"
               alt="Mahera Fashion"
               width={40}
               height={40}
-              className="h-9 w-9 rounded-full ring-2 ring-white/80 shadow-sm sm:h-10 sm:w-10"
+              className="h-8 w-8 rounded-full ring-2 ring-white/80 shadow-sm sm:h-10 sm:w-10"
               priority
             />
-            <span className="font-serif text-xl font-semibold leading-none text-brand-700 sm:text-2xl">
+            <span className="whitespace-nowrap font-serif text-lg font-semibold leading-none text-brand-700 sm:text-2xl">
               Mahera <span className="text-gold-500">Fashion</span>
             </span>
           </Link>

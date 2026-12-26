@@ -46,7 +46,7 @@ export default function AdminUsersPage() {
     <div className="space-y-5">
       {toast && (
         <div
-          className={`fixed bottom-5 right-5 z-50 rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg ${
+          className={`fixed inset-x-4 bottom-24 z-50 rounded-xl px-4 py-3 text-center text-sm font-medium text-white shadow-lg sm:inset-x-auto sm:right-5 sm:text-left lg:bottom-5 ${
             toast.type === "ok" ? "bg-emerald-600" : "bg-red-600"
           }`}
         >
