@@ -20,21 +20,33 @@ export async function generateMetadata({
     const product = (await getProductBySlug(slug)).data;
     const activePrice = formatPrice(product.discountPrice ?? product.price);
     const title = `${product.name} — ${activePrice}`;
-    const description = product.description?.slice(0, 155) || `${product.name} available at Mahera Fashion for ${activePrice}.`;
-    const image = product.images[0]?.url || "/brandlogo.jpg";
+    const description =
+      product.description?.slice(0, 155) || `${product.name} available at Mahera Fashion for ${activePrice}.`;
+    const image = product.images[0]?.url || `${env.siteUrl}/og-image.jpg`;
+    const canonicalPath = `/products/${encodeURIComponent(product.slug)}`;
+    const productUrl = `${env.siteUrl}${canonicalPath}`;
 
     return {
       title,
       description,
       alternates: {
-        canonical: `/products/${encodeURIComponent(product.slug)}`,
+        canonical: canonicalPath,
       },
       openGraph: {
         type: "website",
-        url: `${env.siteUrl}/products/${encodeURIComponent(product.slug)}`,
+        url: productUrl,
+        siteName: "Mahera Fashion",
         title: `${title} | Mahera Fashion`,
         description,
-        images: [{ url: image, width: 1200, height: 1600, alt: product.name }],
+        images: [
+          {
+            url: image,
+            secureUrl: image,
+            width: 1200,
+            height: 1600,
+            alt: product.name,
+          },
+        ],
       },
       twitter: {
         card: "summary_large_image",
@@ -99,11 +111,47 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
       : {}),
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: env.siteUrl },
+      { "@type": "ListItem", position: 2, name: "Products", item: `${env.siteUrl}/products` },
+      ...(product.category
+        ? [
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: product.category.name,
+              item: `${env.siteUrl}/products?category=${encodeURIComponent(product.category.slug)}`,
+            },
+            {
+              "@type": "ListItem",
+              position: 4,
+              name: product.name,
+              item: `${env.siteUrl}/products/${encodeURIComponent(product.slug)}`,
+            },
+          ]
+        : [
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: product.name,
+              item: `${env.siteUrl}/products/${encodeURIComponent(product.slug)}`,
+            },
+          ]),
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-7xl space-y-12 px-4 py-6 sm:space-y-16 sm:px-6 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <nav className="flex min-w-0 items-center gap-1.5 overflow-hidden text-xs text-foreground/60 sm:gap-2">
         <Link href="/" className="shrink-0 hover:text-brand-600">Home</Link>

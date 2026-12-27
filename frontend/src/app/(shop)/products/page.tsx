@@ -9,8 +9,24 @@ import ProductFilters from "@/components/shop/ProductFilters";
 import ErrorNotice from "@/components/shared/ErrorNotice";
 import { ProductGridSkeleton } from "@/components/home/ProductGrid";
 
+import { env } from "@/lib/env";
+
 export const metadata: Metadata = {
   title: "Shop All Products",
+  description:
+    "Browse Mahera Fashion's complete collection of Bangladeshi Three Piece, Sarees, Kurtis, Abayas, and Bridal wear with nationwide Cash on Delivery.",
+  alternates: {
+    canonical: "/products",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Mahera Fashion",
+    url: `${env.siteUrl}/products`,
+    title: "Shop All Products | Mahera Fashion",
+    description:
+      "Browse Three Piece, Sarees, Kurtis, Abayas, and Bridal wear delivered across all 64 districts of Bangladesh.",
+    images: [{ url: `${env.siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: "Mahera Fashion Collection" }],
+  },
 };
 
 interface SearchParams {

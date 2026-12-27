@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { env } from "@/lib/env";
+
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How Mahera Fashion collects, uses, and protects your personal information.",
+  alternates: { canonical: "/privacy" },
+  openGraph: {
+    type: "website",
+    siteName: "Mahera Fashion",
+    url: `${env.siteUrl}/privacy`,
+    title: "Privacy Policy | Mahera Fashion",
+    description: "How Mahera Fashion collects, uses, and protects your personal information.",
+    images: [{ url: `${env.siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: "Mahera Fashion Privacy Policy" }],
+  },
 };
 
 export default function PrivacyPage() {

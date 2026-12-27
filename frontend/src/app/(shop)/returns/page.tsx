@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { env } from "@/lib/env";
+
 export const metadata: Metadata = {
   title: "Return & Exchange",
   description: "Simple 7-day return and exchange policy at Mahera Fashion.",
+  alternates: { canonical: "/returns" },
+  openGraph: {
+    type: "website",
+    siteName: "Mahera Fashion",
+    url: `${env.siteUrl}/returns`,
+    title: "Return & Exchange Policy | Mahera Fashion",
+    description: "Hassle-free 7-day return and exchange policy at Mahera Fashion.",
+    images: [{ url: `${env.siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: "Mahera Fashion Return Policy" }],
+  },
 };
 
 export default function ReturnsPage() {

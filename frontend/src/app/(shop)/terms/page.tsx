@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { env } from "@/lib/env";
+
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description: "Simple and clear terms of use for shopping at Mahera Fashion.",
+  alternates: { canonical: "/terms" },
+  openGraph: {
+    type: "website",
+    siteName: "Mahera Fashion",
+    url: `${env.siteUrl}/terms`,
+    title: "Terms & Conditions | Mahera Fashion",
+    description: "Simple and clear terms of use for shopping at Mahera Fashion.",
+    images: [{ url: `${env.siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: "Mahera Fashion Terms & Conditions" }],
+  },
 };
 
 export default function TermsPage() {

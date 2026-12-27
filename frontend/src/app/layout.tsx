@@ -28,8 +28,11 @@ export const viewport: Viewport = {
 const metaDomainVerification = process.env.META_DOMAIN_VERIFICATION?.trim();
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 
+const ogImageUrl = `${env.siteUrl}/og-image.jpg`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
+  applicationName: "Mahera Fashion",
   title: {
     default: "Mahera Fashion — Stay Stylish, Stay Confident | Online Fashion Store Bangladesh",
     template: "%s | Mahera Fashion",
@@ -48,13 +51,16 @@ export const metadata: Metadata = {
     "abaya collection Bangladesh",
     "bridal lehenga Bangladesh",
     "women clothing Dhaka",
+    "modest fashion Bangladesh",
   ],
   authors: [{ name: "Mahera Fashion", url: env.siteUrl }],
   creator: "Mahera Fashion",
   publisher: "Mahera Fashion",
   category: "shopping",
-  alternates: {
-    canonical: "/",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
   },
   robots: {
     index: true,
@@ -89,19 +95,30 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_BD",
+    locale: "en_US",
+    alternateLocale: ["bn_BD"],
     url: env.siteUrl,
     siteName: "Mahera Fashion",
     title: "Mahera Fashion — Stay Stylish, Stay Confident",
     description:
       "Authentic Bangladeshi and modest women's fashion — Three Piece, Sarees, Kurtis, Abayas, and Bridal wear delivered across all 64 districts.",
-    images: [{ url: "/brandlogo.jpg", width: 1254, height: 1254, alt: "Mahera Fashion" }],
+    images: [
+      {
+        url: ogImageUrl,
+        secureUrl: ogImageUrl,
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Mahera Fashion — Stay Stylish, Stay Confident",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Mahera Fashion — Stay Stylish, Stay Confident",
-    description: "Authentic Bangladeshi and modest women's fashion delivered nationwide.",
-    images: ["/brandlogo.jpg"],
+    description:
+      "Authentic Bangladeshi and modest women's fashion — Three Piece, Sarees, Kurtis, Abayas, and Bridal wear delivered across Bangladesh.",
+    images: [ogImageUrl],
   },
 };
 
@@ -109,22 +126,39 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ClothingStore"],
       "@id": `${env.siteUrl}/#organization`,
       name: "Mahera Fashion",
+      alternateName: "Mahera Fashion Bangladesh",
       url: env.siteUrl,
+      image: ogImageUrl,
       logo: {
         "@type": "ImageObject",
         url: `${env.siteUrl}/brandlogo.jpg`,
+        width: 1254,
+        height: 1254,
       },
       slogan: "Stay Stylish, Stay Confident",
+      priceRange: "৳৳",
+      currenciesAccepted: "BDT",
+      paymentAccepted: "Cash on Delivery, bKash, Nagad",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Dhaka",
+        addressCountry: "BD",
+      },
       areaServed: { "@type": "Country", name: "Bangladesh" },
+      sameAs: [
+        "https://www.facebook.com/maherafashion",
+        "https://www.instagram.com/maherafashion",
+      ],
     },
     {
       "@type": "WebSite",
       "@id": `${env.siteUrl}/#website`,
       url: env.siteUrl,
       name: "Mahera Fashion",
+      inLanguage: "en-BD",
       publisher: { "@id": `${env.siteUrl}/#organization` },
       potentialAction: {
         "@type": "SearchAction",

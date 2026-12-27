@@ -4,9 +4,20 @@ import { fetchSiteSettingsSafe } from "@/services/settings.service";
 import ContactForm from "@/components/shop/ContactForm";
 import { MailIcon, MapPinIcon, MessageIcon, PhoneIcon } from "@/components/ui/Icons";
 
+import { env } from "@/lib/env";
+
 export const metadata: Metadata = {
   title: "Contact Us",
   description: "Get in touch with Mahera Fashion via phone, WhatsApp, email, or our contact form.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    type: "website",
+    siteName: "Mahera Fashion",
+    url: `${env.siteUrl}/contact`,
+    title: "Contact Us | Mahera Fashion",
+    description: "Reach Mahera Fashion anytime via phone, WhatsApp, or email for orders and sizing support.",
+    images: [{ url: `${env.siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: "Contact Mahera Fashion" }],
+  },
 };
 
 async function ContactContent() {

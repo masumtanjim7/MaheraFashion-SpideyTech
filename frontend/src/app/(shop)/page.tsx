@@ -1,10 +1,17 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import Features from "@/components/home/Features";
 import PromoBanner from "@/components/home/PromoBanner";
 import CategoryGrid, { CategoryGridSkeleton } from "@/components/home/CategoryGrid";
 import ProductGrid, { ProductGridSkeleton } from "@/components/home/ProductGrid";
 import SectionHeading from "@/components/shared/SectionHeading";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function HomePage() {
   return (

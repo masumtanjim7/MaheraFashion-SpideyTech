@@ -5,9 +5,20 @@ import { fetchSiteSettingsSafe } from "@/services/settings.service";
 import { formatPrice } from "@/lib/format";
 import { BuildingIcon, GiftIcon, TruckIcon } from "@/components/ui/Icons";
 
+import { env } from "@/lib/env";
+
 export const metadata: Metadata = {
   title: "Shipping Policy",
   description: "Delivery charges, delivery time, and shipping details across Bangladesh.",
+  alternates: { canonical: "/shipping" },
+  openGraph: {
+    type: "website",
+    siteName: "Mahera Fashion",
+    url: `${env.siteUrl}/shipping`,
+    title: "Shipping Policy | Mahera Fashion",
+    description: "Fast home delivery inside Dhaka and across all 64 districts of Bangladesh.",
+    images: [{ url: `${env.siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: "Mahera Fashion Shipping Policy" }],
+  },
 };
 
 async function ShippingContent() {

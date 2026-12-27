@@ -5,9 +5,20 @@ import Link from "next/link";
 import { DEFAULT_SETTINGS, fetchSiteSettingsSafe } from "@/services/settings.service";
 import { CameraIcon, ReturnIcon, ShieldIcon, SparklesIcon, TruckIcon } from "@/components/ui/Icons";
 
+import { env } from "@/lib/env";
+
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Learn about Mahera Fashion — our story, mission, and social community.",
+  description: "Learn about Mahera Fashion — our story, mission, and social community in Bangladesh.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    type: "website",
+    siteName: "Mahera Fashion",
+    url: `${env.siteUrl}/about`,
+    title: "About Us | Mahera Fashion",
+    description: "Learn about Mahera Fashion — our story, mission, and social community in Bangladesh.",
+    images: [{ url: `${env.siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: "About Mahera Fashion" }],
+  },
 };
 
 const extractHandle = (url: string, fallback: string) => {

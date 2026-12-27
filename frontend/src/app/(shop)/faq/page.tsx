@@ -5,9 +5,20 @@ import { fetchSiteSettingsSafe } from "@/services/settings.service";
 import { formatPrice } from "@/lib/format";
 import FaqAccordion from "@/components/shop/FaqAccordion";
 
+import { env } from "@/lib/env";
+
 export const metadata: Metadata = {
   title: "FAQ",
   description: "Frequently asked questions about ordering, delivery, payments, and returns at Mahera Fashion.",
+  alternates: { canonical: "/faq" },
+  openGraph: {
+    type: "website",
+    siteName: "Mahera Fashion",
+    url: `${env.siteUrl}/faq`,
+    title: "Frequently Asked Questions | Mahera Fashion",
+    description: "Quick answers about ordering, delivery, bKash/Nagad payments, and returns at Mahera Fashion.",
+    images: [{ url: `${env.siteUrl}/og-image.jpg`, width: 1200, height: 630, alt: "Mahera Fashion FAQ" }],
+  },
 };
 
 async function FaqContent() {
