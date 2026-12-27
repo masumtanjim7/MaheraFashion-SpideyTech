@@ -79,14 +79,14 @@ function TrackOrderContent() {
           required
           value={orderNumber}
           onChange={(e) => setOrderNumber(e.target.value)}
-          placeholder="Order # (e.g. MF-...)"
+          placeholder="Order number"
           className="rounded-xl border border-white/80 bg-white/80 px-4 py-3 text-sm outline-none focus:border-brand-600 focus:bg-white"
         />
         <input
           required
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          placeholder="Phone (01XXXXXXXXX)"
+          placeholder="Phone number"
           className="rounded-xl border border-white/80 bg-white/80 px-4 py-3 text-sm outline-none focus:border-brand-600 focus:bg-white"
         />
         <button

@@ -32,6 +32,15 @@ body {
   overflow-x: clip;
 }
 
+/* Uniform formal placeholder styling (40% visibility) across all inputs */
+@layer base {
+  input::placeholder,
+  textarea::placeholder {
+    color: rgba(42, 21, 32, 0.4);
+    opacity: 1;
+  }
+}
+
 /* Soft luminous ambient mesh backdrop so lucid glass refracts beautifully */
 body {
   background-color: var(--background);

@@ -60,7 +60,7 @@ export default function AdminUsersPage() {
           type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search name, email, phone..."
+          placeholder="Search by name, email, or phone"
           className="w-full max-w-xs rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
         />
       </div>

@@ -19,7 +19,7 @@ import { CloseIcon, StarIcon } from "@/components/ui/Icons";
 const DEFAULT_SIZE_CHART: SizeChart = {
   enabled: false,
   unit: "inches",
-  note: "Measurements may vary by ±0.5 inch.",
+  note: "",
   rows: [],
 };
 
@@ -27,13 +27,13 @@ const EMPTY_FORM = {
   name: "",
   description: "",
   category: "",
-  brand: "Mahera Fashion",
+  brand: "",
   price: "",
   discountPrice: "",
-  stock: "10",
+  stock: "",
   sku: "",
   fabric: "",
-  sizes: "S, M, L, XL",
+  sizes: "",
   sizeChart: DEFAULT_SIZE_CHART,
   colors: "",
   tags: "",
@@ -207,7 +207,7 @@ export default function AdminProductsPage() {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search product name, SKU..."
+            placeholder="Search products or SKU"
             className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600 sm:max-w-xs"
           />
           <select
@@ -474,7 +474,7 @@ export default function AdminProductsPage() {
                     required
                     value={form.name}
                     onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                    placeholder="e.g. Dhakai Jamdani Saree - Royal Blue"
+                    placeholder="Product name"
                     className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                   />
                 </div>
@@ -501,6 +501,7 @@ export default function AdminProductsPage() {
                   <input
                     value={form.brand}
                     onChange={(e) => setForm((f) => ({ ...f, brand: e.target.value }))}
+                    placeholder="Brand name"
                     className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                   />
                 </div>
@@ -513,6 +514,7 @@ export default function AdminProductsPage() {
                     min="0"
                     value={form.price}
                     onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))}
+                    placeholder="Regular price"
                     className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                   />
                 </div>
@@ -524,7 +526,7 @@ export default function AdminProductsPage() {
                     min="0"
                     value={form.discountPrice}
                     onChange={(e) => setForm((f) => ({ ...f, discountPrice: e.target.value }))}
-                    placeholder="Empty if no discount"
+                    placeholder="Discount price (optional)"
                     className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                   />
                 </div>
@@ -537,6 +539,7 @@ export default function AdminProductsPage() {
                     min="0"
                     value={form.stock}
                     onChange={(e) => setForm((f) => ({ ...f, stock: e.target.value }))}
+                    placeholder="Stock quantity"
                     className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                   />
                 </div>
@@ -546,7 +549,7 @@ export default function AdminProductsPage() {
                   <input
                     value={form.sku}
                     onChange={(e) => setForm((f) => ({ ...f, sku: e.target.value }))}
-                    placeholder="e.g. MF-SAR-019"
+                    placeholder="SKU code"
                     className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                   />
                 </div>
@@ -556,7 +559,7 @@ export default function AdminProductsPage() {
                   <input
                     value={form.fabric}
                     onChange={(e) => setForm((f) => ({ ...f, fabric: e.target.value }))}
-                    placeholder="e.g. Pure Silk, Cotton, Nida"
+                    placeholder="Fabric material"
                     className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                   />
                 </div>
@@ -566,7 +569,7 @@ export default function AdminProductsPage() {
                   <input
                     value={form.sizes}
                     onChange={(e) => setForm((f) => ({ ...f, sizes: e.target.value }))}
-                    placeholder="S, M, L, XL (leave blank if free size)"
+                    placeholder="Available sizes"
                     className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                   />
                 </div>
@@ -576,7 +579,7 @@ export default function AdminProductsPage() {
                   <input
                     value={form.colors}
                     onChange={(e) => setForm((f) => ({ ...f, colors: e.target.value }))}
-                    placeholder="Maroon, Gold, Black"
+                    placeholder="Available colors"
                     className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                   />
                 </div>
@@ -594,7 +597,7 @@ export default function AdminProductsPage() {
                   <input
                     value={form.tags}
                     onChange={(e) => setForm((f) => ({ ...f, tags: e.target.value }))}
-                    placeholder="eid, bridal, jamdani"
+                    placeholder="Search tags"
                     className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                   />
                 </div>
@@ -606,7 +609,7 @@ export default function AdminProductsPage() {
                     rows={3}
                     value={form.description}
                     onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                    placeholder="Product details, fabric care, occasion..."
+                    placeholder="Product description"
                     className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                   />
                 </div>

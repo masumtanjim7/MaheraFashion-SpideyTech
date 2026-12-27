@@ -235,7 +235,7 @@ export default function AdminCategoriesPage() {
                   required
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                  placeholder="e.g. Saree, Three Piece, Abaya"
+                  placeholder="Category name"
                   className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                 />
               </div>
@@ -246,7 +246,7 @@ export default function AdminCategoriesPage() {
                   rows={2}
                   value={form.description}
                   onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                  placeholder="Short description..."
+                  placeholder="Category description"
                   className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                 />
               </div>

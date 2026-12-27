@@ -93,7 +93,7 @@ export default function ForgotPasswordPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
+              placeholder="Email address"
               className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 focus:bg-white"
             />
           </div>
@@ -116,7 +116,7 @@ export default function ForgotPasswordPage() {
               required
               value={otp}
               onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
-              placeholder="000000"
+              placeholder="Enter 6-digit OTP"
               className="w-full rounded-xl border border-white/80 bg-white/80 py-2.5 pl-[0.3em] text-center font-mono text-lg font-bold tracking-[0.3em] text-brand-700 outline-none focus:border-brand-600 focus:bg-white sm:pl-[0.4em] sm:text-xl sm:tracking-[0.4em]"
             />
           </div>
@@ -129,7 +129,7 @@ export default function ForgotPasswordPage() {
                 minLength={6}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="••••••••"
+                placeholder="New password"
                 className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2.5 pr-14 text-sm outline-none focus:border-brand-600 focus:bg-white"
               />
               <button

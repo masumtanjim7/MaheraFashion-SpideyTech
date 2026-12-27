@@ -48,7 +48,7 @@ export default function ProductFilters({
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search saree, kurti, abaya..."
+            placeholder="Search products..."
             className="min-w-0 w-full rounded-xl border border-white/80 bg-white/75 px-3.5 py-2 text-sm outline-none focus:border-brand-600 focus:bg-white"
           />
           <button

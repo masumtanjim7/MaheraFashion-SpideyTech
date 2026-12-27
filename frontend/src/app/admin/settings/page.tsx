@@ -140,6 +140,7 @@ export default function AdminSettingsPage() {
                 <input
                   value={settings.storeName}
                   onChange={(e) => setSettings({ ...settings, storeName: e.target.value })}
+                  placeholder="Store name"
                   className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                 />
               </div>
@@ -148,6 +149,7 @@ export default function AdminSettingsPage() {
                 <input
                   value={settings.tagline}
                   onChange={(e) => setSettings({ ...settings, tagline: e.target.value })}
+                  placeholder="Store tagline"
                   className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                 />
               </div>
@@ -156,6 +158,7 @@ export default function AdminSettingsPage() {
                 <input
                   value={settings.announcement}
                   onChange={(e) => setSettings({ ...settings, announcement: e.target.value })}
+                  placeholder="Announcement bar message"
                   className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                 />
               </div>
@@ -384,7 +387,7 @@ export default function AdminSettingsPage() {
                         payment: { ...(settings.payment ?? DEFAULT_PAYMENT), bkashNumber: e.target.value },
                       })
                     }
-                    placeholder="017XX-XXXXXX"
+                    placeholder="bKash account number"
                     className="w-full rounded-xl border border-pink-200 bg-white px-3.5 py-2 text-sm outline-none focus:border-pink-600"
                   />
                 </div>
@@ -435,7 +438,7 @@ export default function AdminSettingsPage() {
                         payment: { ...(settings.payment ?? DEFAULT_PAYMENT), nagadNumber: e.target.value },
                       })
                     }
-                    placeholder="018XX-XXXXXX"
+                    placeholder="Nagad account number"
                     className="w-full rounded-xl border border-orange-200 bg-white px-3.5 py-2 text-sm outline-none focus:border-orange-600"
                   />
                 </div>
@@ -555,7 +558,7 @@ export default function AdminSettingsPage() {
                 <input
                   value={settings.contact.facebook}
                   onChange={(e) => setSettings({ ...settings, contact: { ...settings.contact, facebook: e.target.value } })}
-                  placeholder="https://www.facebook.com/yourpage"
+                  placeholder="Facebook page URL"
                   className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                 />
               </div>
@@ -564,7 +567,7 @@ export default function AdminSettingsPage() {
                 <input
                   value={settings.contact.instagram}
                   onChange={(e) => setSettings({ ...settings, contact: { ...settings.contact, instagram: e.target.value } })}
-                  placeholder="https://www.instagram.com/yourhandle"
+                  placeholder="Instagram profile URL"
                   className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                 />
               </div>
@@ -598,6 +601,7 @@ export default function AdminSettingsPage() {
                 <input
                   value={settings.contact.phone}
                   onChange={(e) => setSettings({ ...settings, contact: { ...settings.contact, phone: e.target.value } })}
+                  placeholder="Phone number"
                   className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                 />
               </div>
@@ -608,7 +612,7 @@ export default function AdminSettingsPage() {
                 <input
                   value={settings.contact.whatsapp}
                   onChange={(e) => setSettings({ ...settings, contact: { ...settings.contact, whatsapp: e.target.value } })}
-                  placeholder="+880 17XX-XXXXXX"
+                  placeholder="WhatsApp phone number"
                   className="w-full rounded-xl border border-emerald-300 bg-emerald-50/30 px-3.5 py-2 text-sm outline-none focus:border-emerald-600"
                 />
               </div>
@@ -624,7 +628,7 @@ export default function AdminSettingsPage() {
                       contact: { ...settings.contact, whatsappMessage: e.target.value },
                     })
                   }
-                  placeholder="Hello Mahera Fashion! I would like to inquire about your collection."
+                  placeholder="Default WhatsApp greeting message"
                   className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                 />
               </div>
@@ -633,6 +637,7 @@ export default function AdminSettingsPage() {
                 <input
                   value={settings.contact.email}
                   onChange={(e) => setSettings({ ...settings, contact: { ...settings.contact, email: e.target.value } })}
+                  placeholder="Support email address"
                   className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                 />
               </div>
@@ -641,6 +646,7 @@ export default function AdminSettingsPage() {
                 <input
                   value={settings.contact.address}
                   onChange={(e) => setSettings({ ...settings, contact: { ...settings.contact, address: e.target.value } })}
+                  placeholder="Store address"
                   className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                 />
               </div>
@@ -649,7 +655,7 @@ export default function AdminSettingsPage() {
                 <input
                   value={settings.contact.facebook}
                   onChange={(e) => setSettings({ ...settings, contact: { ...settings.contact, facebook: e.target.value } })}
-                  placeholder="https://facebook.com/..."
+                  placeholder="Facebook page URL"
                   className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                 />
               </div>
@@ -658,7 +664,7 @@ export default function AdminSettingsPage() {
                 <input
                   value={settings.contact.instagram}
                   onChange={(e) => setSettings({ ...settings, contact: { ...settings.contact, instagram: e.target.value } })}
-                  placeholder="https://instagram.com/..."
+                  placeholder="Instagram profile URL"
                   className="w-full rounded-xl border border-brand-200 px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                 />
               </div>

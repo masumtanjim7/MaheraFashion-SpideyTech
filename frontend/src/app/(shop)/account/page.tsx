@@ -41,11 +41,11 @@ export default function AccountPage() {
   // Address form
   const [addrOpen, setAddrOpen] = useState(false);
   const [addr, setAddr] = useState({
-    label: "Home",
+    label: "",
     fullName: "",
     phone: "",
-    division: "Dhaka",
-    district: "Dhaka",
+    division: "",
+    district: "",
     area: "",
     addressLine: "",
     isDefault: false,
@@ -109,15 +109,18 @@ export default function AccountPage() {
     e.preventDefault();
     setSavingAddr(true);
     try {
-      const res = await addAddressApi(addr);
+      const res = await addAddressApi({
+        ...addr,
+        label: addr.label.trim() || "Home",
+      });
       setUser({ ...user, addresses: res.data });
       setAddrOpen(false);
       setAddr({
-        label: "Home",
-        fullName: user.name,
-        phone: user.phone || "",
-        division: "Dhaka",
-        district: "Dhaka",
+        label: "",
+        fullName: "",
+        phone: "",
+        division: "",
+        district: "",
         area: "",
         addressLine: "",
         isDefault: false,
@@ -299,43 +302,43 @@ export default function AccountPage() {
           {addrOpen && (
             <form onSubmit={handleAddAddress} className="glass-surface grid gap-3 rounded-3xl p-5 sm:grid-cols-2">
               <input
-                placeholder="Label (Home / Office)"
+                placeholder="Address label (Home / Office)"
                 value={addr.label}
                 onChange={(e) => setAddr({ ...addr, label: e.target.value })}
-                className="rounded-xl border border-white/80 bg-white/80 px-3.5 py-2 text-sm outline-none"
+                className="rounded-xl border border-white/80 bg-white/80 px-3.5 py-2 text-sm outline-none focus:border-brand-600 focus:bg-white"
               />
               <input
                 required
-                placeholder="Full Name *"
+                placeholder="Full name *"
                 value={addr.fullName}
                 onChange={(e) => setAddr({ ...addr, fullName: e.target.value })}
-                className="rounded-xl border border-white/80 bg-white/80 px-3.5 py-2 text-sm outline-none"
+                className="rounded-xl border border-white/80 bg-white/80 px-3.5 py-2 text-sm outline-none focus:border-brand-600 focus:bg-white"
               />
               <input
                 required
-                placeholder="Phone *"
+                placeholder="Phone number *"
                 value={addr.phone}
                 onChange={(e) => setAddr({ ...addr, phone: e.target.value })}
-                className="rounded-xl border border-white/80 bg-white/80 px-3.5 py-2 text-sm outline-none"
+                className="rounded-xl border border-white/80 bg-white/80 px-3.5 py-2 text-sm outline-none focus:border-brand-600 focus:bg-white"
               />
               <input
-                placeholder="District (e.g. Dhaka)"
+                placeholder="District"
                 value={addr.district}
                 onChange={(e) => setAddr({ ...addr, district: e.target.value })}
-                className="rounded-xl border border-white/80 bg-white/80 px-3.5 py-2 text-sm outline-none"
+                className="rounded-xl border border-white/80 bg-white/80 px-3.5 py-2 text-sm outline-none focus:border-brand-600 focus:bg-white"
               />
               <input
-                placeholder="Area / Thana"
+                placeholder="Area or Thana"
                 value={addr.area}
                 onChange={(e) => setAddr({ ...addr, area: e.target.value })}
-                className="rounded-xl border border-white/80 bg-white/80 px-3.5 py-2 text-sm outline-none"
+                className="rounded-xl border border-white/80 bg-white/80 px-3.5 py-2 text-sm outline-none focus:border-brand-600 focus:bg-white"
               />
               <input
                 required
-                placeholder="Full Address Line *"
+                placeholder="Full street address *"
                 value={addr.addressLine}
                 onChange={(e) => setAddr({ ...addr, addressLine: e.target.value })}
-                className="rounded-xl border border-white/80 bg-white/80 px-3.5 py-2 text-sm outline-none"
+                className="rounded-xl border border-white/80 bg-white/80 px-3.5 py-2 text-sm outline-none focus:border-brand-600 focus:bg-white"
               />
               <div className="flex items-center justify-between sm:col-span-2">
                 <label className="flex items-center gap-2 text-xs font-medium">
@@ -415,7 +418,8 @@ export default function AccountPage() {
               required
               value={name}
               onChange={(e) => setNameInput(e.target.value)}
-              className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600"
+              placeholder="Full name"
+              className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 focus:bg-white"
             />
           </div>
           <div>
@@ -423,8 +427,8 @@ export default function AccountPage() {
             <input
               value={phone}
               onChange={(e) => setPhoneInput(e.target.value)}
-              placeholder="01XXXXXXXXX"
-              className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600"
+              placeholder="Phone number"
+              className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 focus:bg-white"
             />
           </div>
           <div>

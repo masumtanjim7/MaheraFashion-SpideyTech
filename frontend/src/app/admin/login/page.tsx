@@ -79,7 +79,7 @@ function AdminLoginForm() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@maherafashion.com"
+              placeholder="Administrator email"
               className="w-full rounded-xl border border-brand-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-brand-700"
             />
           </div>
@@ -93,7 +93,7 @@ function AdminLoginForm() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
+                placeholder="Password"
                 className="w-full rounded-xl border border-brand-200 bg-white px-3.5 py-2.5 pr-14 text-sm outline-none focus:border-brand-700"
               />
               <button

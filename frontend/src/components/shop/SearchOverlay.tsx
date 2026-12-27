@@ -181,8 +181,8 @@ export default function SearchTrigger() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search sarees, kurtis, abayas, lehengas..."
-                className="w-full bg-transparent text-sm font-medium text-foreground placeholder:text-foreground/45 outline-none sm:text-base"
+                placeholder="Search products or categories..."
+                className="w-full bg-transparent text-sm font-medium text-foreground placeholder:text-foreground/40 outline-none sm:text-base"
               />
               {query && (
                 <button

@@ -159,7 +159,7 @@ export default function AdminOrdersPage() {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search order #, name, phone..."
+            placeholder="Search order number, name, or phone"
             className="min-w-0 flex-1 rounded-xl border border-brand-200 bg-white px-3.5 py-2 text-sm outline-none focus:border-brand-600 sm:w-56 sm:flex-none"
           />
           {orders.length > 0 && (
@@ -328,7 +328,7 @@ export default function AdminOrdersPage() {
                         <input
                           value={draft.trackingCode || ""}
                           onChange={(e) => setDraftField(o, "trackingCode", e.target.value)}
-                          placeholder="Courier Tracking Code"
+                          placeholder="Tracking code"
                           className="rounded-lg border border-brand-200 px-3 py-2 text-xs outline-none focus:border-brand-600"
                         />
                         <button

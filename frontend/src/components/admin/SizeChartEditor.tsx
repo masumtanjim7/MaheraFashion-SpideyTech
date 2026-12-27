@@ -31,7 +31,7 @@ export default function SizeChartEditor({ value, onChange, availableSizes }: Pro
       rows =
         availableSizes.length > 0
           ? availableSizes.map((s) => ({ size: s, length: "", weight: "", chest: "" }))
-          : [{ size: "M", length: "", weight: "", chest: "" }];
+          : [{ size: "", length: "", weight: "", chest: "" }];
     }
     onChange({ ...value, enabled, rows });
   };
@@ -148,7 +148,7 @@ export default function SizeChartEditor({ value, onChange, availableSizes }: Pro
                       <input
                         value={row.size}
                         onChange={(e) => updateRow(idx, "size", e.target.value)}
-                        placeholder="M / 54"
+                        placeholder="Size"
                         className="w-20 rounded-lg border border-brand-200 px-2 py-1.5 text-xs font-semibold outline-none focus:border-brand-600"
                       />
                     </td>
@@ -156,7 +156,7 @@ export default function SizeChartEditor({ value, onChange, availableSizes }: Pro
                       <input
                         value={row.length}
                         onChange={(e) => updateRow(idx, "length", e.target.value)}
-                        placeholder='e.g. 42"'
+                        placeholder="Length"
                         className="w-full min-w-[85px] rounded-lg border border-brand-200 px-2 py-1.5 text-xs outline-none focus:border-brand-600"
                       />
                     </td>
@@ -164,7 +164,7 @@ export default function SizeChartEditor({ value, onChange, availableSizes }: Pro
                       <input
                         value={row.weight}
                         onChange={(e) => updateRow(idx, "weight", e.target.value)}
-                        placeholder="e.g. 55–62 kg"
+                        placeholder="Weight"
                         className="w-full min-w-[95px] rounded-lg border border-brand-200 px-2 py-1.5 text-xs outline-none focus:border-brand-600"
                       />
                     </td>
@@ -172,7 +172,7 @@ export default function SizeChartEditor({ value, onChange, availableSizes }: Pro
                       <input
                         value={row.chest || ""}
                         onChange={(e) => updateRow(idx, "chest", e.target.value)}
-                        placeholder='e.g. 38"'
+                        placeholder="Chest"
                         className="w-full min-w-[80px] rounded-lg border border-brand-200 px-2 py-1.5 text-xs outline-none focus:border-brand-600"
                       />
                     </td>
@@ -204,7 +204,7 @@ export default function SizeChartEditor({ value, onChange, availableSizes }: Pro
             <input
               value={value.note || ""}
               onChange={(e) => onChange({ ...value, note: e.target.value })}
-              placeholder="Optional note (e.g. Measurements may vary by ±0.5 inch)"
+              placeholder="Optional sizing note"
               className="flex-1 min-w-[200px] rounded-lg border border-brand-200 bg-white px-3 py-1.5 text-xs outline-none focus:border-brand-600"
             />
           </div>

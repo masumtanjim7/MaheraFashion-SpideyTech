@@ -59,7 +59,7 @@ function LoginForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
+            placeholder="Email address"
             className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 focus:bg-white"
           />
         </div>
@@ -77,7 +77,7 @@ function LoginForm() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
+              placeholder="Password"
               className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2.5 pr-14 text-sm outline-none focus:border-brand-600 focus:bg-white"
             />
             <button

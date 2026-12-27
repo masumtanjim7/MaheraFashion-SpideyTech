@@ -38,16 +38,29 @@ export default function CheckoutPage() {
 
   const defaultAddr = user?.addresses?.find((a) => a.isDefault) || user?.addresses?.[0];
 
-  const [form, setForm] = useState({
-    fullName: "",
-    email: "",
+  const [form, setForm] = useState<{
+    fullName: string | null;
+    email: string | null;
+    password: string;
+    phone: string | null;
+    division: string;
+    district: string | null;
+    area: string | null;
+    addressLine: string | null;
+    paymentMethod: "cod" | "bkash" | "nagad";
+    senderNumber: string;
+    transactionId: string;
+    note: string;
+  }>({
+    fullName: null,
+    email: null,
     password: "",
-    phone: "",
-    division: "Dhaka",
-    district: "Dhaka",
-    area: "",
-    addressLine: "",
-    paymentMethod: "cod" as "cod" | "bkash" | "nagad",
+    phone: null,
+    division: "",
+    district: null,
+    area: null,
+    addressLine: null,
+    paymentMethod: "cod",
     senderNumber: "",
     transactionId: "",
     note: "",
@@ -83,14 +96,14 @@ export default function CheckoutPage() {
       .catch(() => {});
   }, []);
 
-  const fullNameVal = form.fullName || defaultAddr?.fullName || user?.name || "";
-  const emailVal = form.email || user?.email || "";
-  const phoneVal = form.phone || defaultAddr?.phone || user?.phone || "";
-  const districtVal = form.district || defaultAddr?.district || "Dhaka";
-  const areaVal = form.area || defaultAddr?.area || "";
-  const addressLineVal = form.addressLine || defaultAddr?.addressLine || "";
+  const fullNameVal = form.fullName ?? defaultAddr?.fullName ?? user?.name ?? "";
+  const emailVal = form.email ?? user?.email ?? "";
+  const phoneVal = form.phone ?? defaultAddr?.phone ?? user?.phone ?? "";
+  const districtVal = form.district ?? defaultAddr?.district ?? "";
+  const areaVal = form.area ?? defaultAddr?.area ?? "";
+  const addressLineVal = form.addressLine ?? defaultAddr?.addressLine ?? "";
 
-  const isDhaka = districtVal.toLowerCase().includes("dhaka");
+  const isDhaka = !districtVal.trim() || districtVal.toLowerCase().includes("dhaka");
   const isFree = shipping.freeShippingThreshold > 0 && subtotal >= shipping.freeShippingThreshold;
   const deliveryFee = isFree ? 0 : isDhaka ? shipping.insideDhaka : shipping.outsideDhaka;
   const total = subtotal + deliveryFee;
@@ -310,7 +323,7 @@ export default function CheckoutPage() {
                 required
                 value={fullNameVal}
                 onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                placeholder="Your full name"
+                placeholder="Full name"
                 className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 focus:bg-white"
               />
             </div>
@@ -321,7 +334,7 @@ export default function CheckoutPage() {
                 required
                 value={phoneVal}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                placeholder="01XXXXXXXXX"
+                placeholder="Phone number"
                 className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 focus:bg-white"
               />
             </div>
@@ -336,7 +349,7 @@ export default function CheckoutPage() {
                 disabled={Boolean(user)}
                 value={emailVal}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="you@example.com"
+                placeholder="Email address"
                 className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 focus:bg-white disabled:opacity-60"
               />
             </div>
@@ -351,7 +364,7 @@ export default function CheckoutPage() {
                   minLength={6}
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  placeholder="Leave blank to receive by email"
+                  placeholder="Password (optional)"
                   className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 focus:bg-white"
                 />
               </div>
@@ -363,7 +376,7 @@ export default function CheckoutPage() {
                 required
                 value={districtVal}
                 onChange={(e) => setForm({ ...form, district: e.target.value })}
-                placeholder="Dhaka / Chattogram / Sylhet..."
+                placeholder="District"
                 className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 focus:bg-white"
               />
             </div>
@@ -373,7 +386,7 @@ export default function CheckoutPage() {
               <input
                 value={areaVal}
                 onChange={(e) => setForm({ ...form, area: e.target.value })}
-                placeholder="Dhanmondi, Uttara..."
+                placeholder="Area or Thana"
                 className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 focus:bg-white"
               />
             </div>
@@ -384,7 +397,7 @@ export default function CheckoutPage() {
                 required
                 value={addressLineVal}
                 onChange={(e) => setForm({ ...form, addressLine: e.target.value })}
-                placeholder="House, Road, Flat..."
+                placeholder="Full street address"
                 className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 focus:bg-white"
               />
             </div>
@@ -458,7 +471,7 @@ export default function CheckoutPage() {
                     <input
                       value={form.senderNumber}
                       onChange={(e) => setForm({ ...form, senderNumber: e.target.value })}
-                      placeholder="01XXXXXXXXX"
+                      placeholder="Sender phone number"
                       className="w-full rounded-xl border border-white bg-white px-3.5 py-2 text-sm outline-none focus:border-brand-600"
                     />
                   </div>
@@ -469,7 +482,7 @@ export default function CheckoutPage() {
                     <input
                       value={form.transactionId}
                       onChange={(e) => setForm({ ...form, transactionId: e.target.value })}
-                      placeholder="e.g. 9G8H7K2L1M"
+                      placeholder="Transaction ID"
                       className="w-full rounded-xl border border-white bg-white px-3.5 py-2 font-mono text-sm uppercase outline-none focus:border-brand-600"
                     />
                   </div>
@@ -529,6 +542,7 @@ export default function CheckoutPage() {
                 rows={2}
                 value={form.note}
                 onChange={(e) => setForm({ ...form, note: e.target.value })}
+                placeholder="Delivery instructions or order note"
                 className="w-full rounded-xl border border-white/80 bg-white/80 px-3.5 py-2 text-sm outline-none focus:border-brand-600 focus:bg-white"
               />
             </div>
